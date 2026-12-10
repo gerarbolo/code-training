@@ -15,8 +15,8 @@ type InfoPanelProps = {
 export function InfoPanel({ eyebrow, title, details, children }: InfoPanelProps) {
   const titleId = useId()
   return (
-    <section className={styles.panel} aria-labelledby={titleId}>
-      <div className={styles.inner}>
+    <section className={`navy-panel ${styles.panel}`} aria-labelledby={titleId}>
+      <div className={`navy-panel-inner ${styles.inner}`}>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h2 id={titleId} className={styles.title}>
           {title}

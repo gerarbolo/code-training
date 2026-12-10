@@ -19,8 +19,8 @@ type RememberPanelProps = {
 export function RememberPanel({ isCorrect, question, position }: RememberPanelProps) {
   const verdictRef = useFocusOnChange()
   return (
-    <div className={styles.panel}>
-      <div className={styles.inner}>
+    <div className="navy-panel">
+      <div className={`navy-panel-inner ${styles.inner}`}>
         <h2 ref={verdictRef} tabIndex={-1} className={styles.verdict}>
           <span aria-hidden="true">{isCorrect ? '✓ ' : '✕ '}</span>
           {isCorrect ? texts.training.correct : texts.training.wrong}

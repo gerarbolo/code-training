@@ -23,19 +23,20 @@ export function checkPageTitles({ texts }, check, root) {
 }
 
 /**
- * Le contour clavier est bleu nuit, comme le fond des panneaux bleus : dans ces panneaux,
- * il doit passer au blanc, sinon il est invisible en mode clair (contraste 1:1).
+ * Le contour clavier est bleu nuit, comme le fond des panneaux bleus : dans ces panneaux, il doit
+ * passer au blanc, sinon il est invisible en mode clair (contraste 1:1). Ce réglage est porté par
+ * la classe commune .navy-panel de global.css (audit n°04, DUP-02), que les deux panneaux utilisent.
  */
 export function checkPanelFocus(check, root) {
+  const css = readFileSync(join(root, 'src/styles/global.css'), 'utf8')
+  const navyPanelRule = css.match(/\.navy-panel \{([^}]*)\}/)?.[1] ?? ''
   const panels = ['InfoPanel', 'RememberPanel']
   const missing = panels.filter(
     (name) =>
-      !readFileSync(join(root, `src/components/${name}.module.css`), 'utf8').includes(
-        '--color-focus: var(--color-panel-text);',
-      ),
+      !readFileSync(join(root, `src/components/${name}.tsx`), 'utf8').includes('navy-panel'),
   )
   check(
-    missing.length === 0,
+    navyPanelRule.includes('--color-focus: var(--color-panel-text);') && missing.length === 0,
     `accessibilité : contour clavier blanc dans les panneaux bleus (${panels.join(', ')})`,
   )
 }

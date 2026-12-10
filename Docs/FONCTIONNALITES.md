@@ -13,14 +13,14 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | Examens | 10 | 7 | 2 | 1 | 0 | 10 |
 | Entraînement | 5 | 0 | 2 | 3 | 0 | 5 |
 | Progression | 8 | 0 | 4 | 4 | 0 | 8 |
-| Pédagogie | 5 | 0 | 1 | 4 | 0 | 4 |
+| Pédagogie | 5 | 0 | 1 | 3 | 1 | 4 |
 | Comptes et données | 4 | 1 | 0 | 0 | 3 | 1 |
 | Contenu et administration | 3 | 2 | 0 | 0 | 1 | 2 |
 | Médias | 3 | 1 | 0 | 2 | 0 | 2 |
 | Confort, accessibilité, PWA | 7 | 1 | 6 | 0 | 0 | 7 |
 | Mise en ligne et légal | 3 | 0 | 3 | 0 | 0 | 3 |
 | Plus tard | 4 | 0 | 0 | 0 | 4 | 0 |
-| **Total** | **52** | **12** | **18** | **14** | **8** | **42** |
+| **Total** | **52** | **12** | **18** | **13** | **9** | **42** |
 
 ## Examens
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
@@ -73,7 +73,7 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | F-022 | L'utilisateur peut lire le mode d'emploi et les conseils du cahier | 🟡 | ✅ | M4.1 | `conseils.json`, même écran, avec une note : l'app calcule le score |
 | F-023 | L'utilisateur peut parcourir et rechercher un lexique des panneaux avec leur signification | 🟡 | ✅ | M4.2 | 30 panneaux du cahier, écran `/panneaux`, rangés par famille officielle (IISR) |
 | F-024 | Les explications renvoient vers les sources officielles concernées (Service Public, Légifrance, Sécurité routière) | 🟡 | ✅ | M4.3 | `sources.json` ; 206 questions reliées à une source (liens ciblés), les autres à l'écran `/sources` |
-| F-025 | L'utilisateur peut signaler une question ambiguë ou erronée | 🟡 | 🚧 | M4.4 | E-mail pré-rempli (choix du 2026-12-10) ; bouton caché tant que l'adresse de réception n'est pas renseignée |
+| F-025 | L'utilisateur peut signaler une question ambiguë ou erronée | ⚪ | 📝 | M7 | Reporté le 2026-12-10 (usage personnel). Code prêt et contrôlé : e-mail pré-rempli, bouton caché tant que `REPORT_EMAIL` est vide |
 
 ## Comptes et données
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |

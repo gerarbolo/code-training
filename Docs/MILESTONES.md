@@ -9,10 +9,10 @@ Dernière mise à jour : 2026-12-10
 | M1 | Examens complets | F-001, F-002, F-004, F-007 à F-010, F-015, F-016, F-026 | 5/5 | | ✅ |
 | M2 | Entraînement | F-011 à F-014, F-050 | 4/4 | 🔍 | ✅ |
 | M3 | Progression | F-017 à F-020, F-049, F-051 | 5/5 | | ✅ |
-| M4 | Pédagogie et médias | F-021 à F-025, F-034, F-035, F-045 | 4/5 | | 🚧 |
+| M4 | Pédagogie et médias | F-021 à F-024, F-034, F-035, F-045 (F-025 reportée en M7) | 4/4 | | ✅ |
 | M5 | Confort, PWA, accessibilité | F-037 à F-042 | 3/3 | | ✅ |
 | M6 | Mise en ligne | F-043, F-044 | 2/2 | 🔍 | ✅ |
-| M7 | Plus tard | F-027 à F-029, F-032, F-046 à F-048, F-052 | — | | 📝 |
+| M7 | Plus tard | F-025, F-027 à F-029, F-032, F-046 à F-048, F-052 | — | | 📝 |
 
 Statuts : 📝 À faire · 🚧 En cours · ✅ Fait
 
@@ -336,18 +336,18 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Vérifié** : `npm run check` (une règle élargie, une adresse mal recopiée ou un sous-titre changé sont détectés) ; dans le navigateur, en clair à 390 px et en sombre à 320 px : écran Sources (9 liens, nouvel onglet annoncé aux lecteurs d'écran), accès depuis Repères et l'Accueil, correction de la Série 01 (40 liens, dont 11 vers une source précise), « À retenir » d'une séance, liens de 44 px au moins, aucun texte sous 16 px, pas de débordement. Non essayé : un vrai téléphone, VoiceOver, l'ouverture réelle des sites (l'essai vérifie les adresses).
 - **Terminée le** : 2026-12-10
 
-### M4.4 — Signaler une erreur · 🚧 (en attente de l'adresse de réception)
+### M4.4 — Signaler une erreur · reportée en M7 (2026-12-10)
 - **Fonctionnalités** : F-025
 - **Tâches** :
   - [x] Bouton-lien « Signaler une erreur » sous l'explication (après la source) : correction d'examen, examen revu, « À retenir » de l'entraînement ; pas pendant un examen
   - [x] Il ouvre l'app e-mail avec un message déjà rédigé : objet « Code Training : erreur possible, question Q0005 », identifiant et place de la question (« Question 5 sur 40 »), énoncé, puis « Ce qui me semble faux ou peu clair : » (`lib/errorReport.ts`, `ReportErrorLink`)
   - [x] Adresse de réception à un seul endroit (`REPORT_EMAIL` dans `src/lib/errorReport.ts`) ; tant qu'elle est vide, le bouton n'est pas affiché
   - [x] Contrôle automatique (`tools/check-report.mjs`)
-  - [ ] Renseigner l'adresse de réception (fournie par l'utilisateur), puis envoyer un signalement de test depuis un téléphone
+  - [ ] Renseigner l'adresse de réception, puis envoyer un signalement de test depuis un téléphone : **reporté en M7** (décision de l'utilisateur du 2026-12-10, l'app étant d'usage personnel). Le code est prêt et contrôlé ; le bouton reste caché tant que `REPORT_EMAIL` est vide.
 - **Choix de l'utilisateur** (2026-12-10) : e-mail pré-rempli, sans serveur ; bouton dans les corrections et « À retenir » ; ouvert directement, sans formulaire ; adresse donnée plus tard.
 - **Critère de fin** : un signalement de test arrive bien à l'auteur (pas encore possible : adresse à fournir).
 - **Vérifié** : `npm run check` (un message non encodé ou un lien créé sans adresse sont détectés) ; dans le navigateur, sans adresse : aucun bouton ; avec l'adresse fictive `test@exemple.fr` mise le temps de l'essai puis retirée : 40 boutons dans la correction de la Série 01 et 1 dans « À retenir », 44 px de haut, e-mail décodé complet (destinataire, objet, énoncé), clair à 390 px et sombre à 320 px, aucun texte sous 16 px. Non essayé : l'ouverture réelle de l'app e-mail et la réception.
-- **Terminée le** : —
+- **Terminée le** : — (reportée)
 
 ### M4.5 — Images supplémentaires et crédits · ✅
 - **Fonctionnalités** : F-034, F-035
@@ -361,7 +361,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Vérifié** : planche des 9 schémas relue (sens giratoire corrigé : les voitures de l'anneau tournaient dans le sens des aiguilles d'une montre) ; `npm run check` (une image en trop ou un schéma manquant sont détectés) ; dans le navigateur, en clair à 390 px et en sombre à 320 px : schéma à la 1re question de la Série 11 pendant l'examen, dans la correction de la Série 01 (Q0004), crédits sur l'écran Sources, aucun texte sous 16 px, pas de débordement. Non essayé : un vrai téléphone, VoiceOver.
 - **Terminée le** : 2026-12-10
 
-**Terminée le** : —
+**Terminée le** : 2026-12-10 (M4.4 reportée en M7)
 
 ---
 
@@ -451,7 +451,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 **Risques**
 - Les identifiants de questions (`Q0001`…) doivent rester figés : la progression enregistrée y fait référence.
 
-🔍 **Audit de code en fin de milestone** (skill `code-audit`)
+🔍 **Audit de code en fin de milestone** (skill `code-audit`) : fait le 2026-12-10, voir `Docs/Audit/AUDIT_04.md` (0 critique, 0 important, 8 mineurs ; couvre aussi M4 et M5). Plan de nettoyage appliqué en entier le 2026-12-10, à la demande de l'utilisateur : lot 1 (BUG-01, barre du haut du téléphone en mode sombre : balise `theme-color` mise à jour par `applyTheme`, contrôle `checkThemeColor` ; non vérifié sur un vrai Android), lot 2 (MORT-01), lot 3 (DUP-01 : classe `.text-input` ; DUP-02 : classes `.navy-panel` et `.navy-panel-inner`, `checkPanelFocus` adapté ; la liste verticale recopiée, 7 lignes, est laissée telle quelle), lot 5 (CLA-01 : 63 textes de l'interface passés à l'espace insécable, nouveau contrôle `tools/check-texts.mjs` sur 386 textes ; COM-01), TAI-01 à revoir vers 900 lignes, FAC-01 tranché (M4.4 reportée en M7). Vérifié : build, lint, `npm run check` (90 contrôles, dont 2 nouveaux et 3 contre-essais), navigateur clair et sombre (couleur de la barre à chaque changement de thème, panneaux bleus et champs identiques à avant, contour clavier blanc dans les panneaux, axe-core sans problème, aucune espace ordinaire avant la ponctuation à l'écran). Restent ouverts, comme prévu, les points `tools/` de l'audit n°01.
 
 **Terminée le** : 2026-12-10
 
@@ -459,4 +459,4 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 
 ## M7 — Plus tard
 **Objectif** : évolutions après l'ouverture au public ; sous-étapes à définir le moment venu.
-**Fonctionnalités** : F-027 à F-029 (comptes et synchronisation, reportés le 2026-12-10), F-032 (back-office), F-046 (espace auto-école), F-047 (monétisation), F-048 (traductions), F-052 (rappel quotidien)
+**Fonctionnalités** : F-025 (signaler une erreur : code prêt, adresse à fournir ; reporté le 2026-12-10), F-027 à F-029 (comptes et synchronisation, reportés le 2026-12-10), F-032 (back-office), F-046 (espace auto-école), F-047 (monétisation), F-048 (traductions), F-052 (rappel quotidien)

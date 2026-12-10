@@ -1,19 +1,7 @@
-/* Panneau bleu nuit à liseré blanc (comme InfoPanel), plus compact. */
-
-.panel {
-  padding: 4px;
-  border-radius: calc(var(--radius-l) + 4px);
-  background: var(--color-panel);
-  color: var(--color-panel-text);
-  /* Contour clavier blanc à l'intérieur du panneau : bleu nuit sur bleu nuit, il serait
-     invisible en mode clair (M5.3, contraste 1:1 mesuré ; il faut 3:1) */
-  --color-focus: var(--color-panel-text);
-}
+/* Panneau bleu nuit (cadre commun .navy-panel de global.css, comme InfoPanel), plus compact. */
 
 .inner {
   padding: 12px 14px;
-  border: 3px solid var(--color-panel-text);
-  border-radius: var(--radius-l);
 }
 
 .verdict {

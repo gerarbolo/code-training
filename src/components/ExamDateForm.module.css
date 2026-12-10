@@ -1,5 +1,5 @@
-/* Carte blanche du formulaire de date d'examen ; champs de 50 px de haut comme le
-   prototype (Inscription.html), bord anthracite épais. */
+/* Carte blanche du formulaire de date d'examen. Les champs (50 px de haut, bord anthracite
+   épais, d'après le prototype Inscription.html) ont le style commun .text-input de global.css. */
 
 .card {
   margin-bottom: var(--space-l);
@@ -23,17 +23,6 @@
 .label {
   margin-top: var(--space-s);
   font-weight: 800;
-}
-
-.input {
-  width: 100%;
-  min-height: 50px;
-  padding: 0 14px;
-  border: var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
 }
 
 /* Erreur : texte et icône du message, pas seulement la couleur */

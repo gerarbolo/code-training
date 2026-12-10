@@ -3,7 +3,7 @@
 
 import styles from './ChoiceCards.module.css'
 
-export type ChoiceCard<Value extends string> = {
+type ChoiceCard<Value extends string> = {
   value: Value
   label: string
   hint: string

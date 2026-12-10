@@ -65,8 +65,8 @@ export const texts = {
 
   // Date de l'examen et rythme conseillé (F-020), en haut de l'Accueil
   examDate: {
-    emptyTitle: 'Vous connaissez la date de votre examen ?',
-    emptyDetails: 'Indiquez-la : l’app vous proposera un rythme de révision jusqu’au jour J.',
+    emptyTitle: 'Vous connaissez la date de votre examen\u00a0?',
+    emptyDetails: 'Indiquez-la\u00a0: l’app vous proposera un rythme de révision jusqu’au jour J.',
     add: 'Indiquer ma date',
     edit: 'Modifier',
     editLabel: 'Modifier la date de l’examen', // lu par les lecteurs d'écran
@@ -83,15 +83,15 @@ export const texts = {
     pastCountdown: 'Date passée',
     withPlace: (countdown: string, place: string) =>
       place ? `${countdown} · ${place}` : countdown,
-    planLabel: 'Rythme conseillé :',
+    planLabel: 'Rythme conseillé\u00a0:',
     // Étapes du rythme (lib/examDate.ts) : conseil de l'app, le cahier n'en donne pas
     plans: {
       longTerm:
         '3 examens blancs par semaine, et un entraînement sur un thème faible (écran Thèmes).',
       month: '1 examen blanc par jour.',
       lastWeek: '1 examen blanc par jour, et la révision de vos erreurs.',
-      eve: 'pas de nouvel examen blanc ; relisez les Repères essentiels et vos erreurs, puis reposez-vous.',
-      today: 'pas de nouvel examen blanc, c’est le grand jour. Bonne chance !',
+      eve: 'pas de nouvel examen blanc\u00a0; relisez les Repères essentiels et vos erreurs, puis reposez-vous.',
+      today: 'pas de nouvel examen blanc, c’est le grand jour. Bonne chance\u00a0!',
       past: 'Votre examen est passé. Indiquez une nouvelle date si vous le repassez.',
     },
     planNote: 'Conseil de l’app, pas une règle officielle.',
@@ -101,7 +101,7 @@ export const texts = {
     formTitle: 'Date de votre examen',
     dateLabel: 'Date de l’examen',
     placeLabel: 'Lieu (facultatif)',
-    placeHint: 'Par exemple : centre de Lyon 3e',
+    placeHint: 'Par exemple\u00a0: centre de Lyon 3e',
     save: 'Enregistrer',
     cancel: 'Annuler',
     clear: 'Effacer ma date',
@@ -124,9 +124,9 @@ export const texts = {
     // Carte de l'étape en cours, ex. « ÉTAPE 6 · THÈME 6 »
     eyebrow: (stepNumber: number) => `Étape ${stepNumber} · thème ${stepNumber}`,
     // Taux du thème (F-018), ex. « Réussite : 38 % »
-    rate: (percent: number) => `Réussite : ${texts.percent(percent)}`,
+    rate: (percent: number) => `Réussite\u00a0: ${texts.percent(percent)}`,
     rateSoon: (answered: number, needed: number) =>
-      `Réussite : ${texts.themesPage.rateSoon(answered, needed)}`,
+      `Réussite\u00a0: ${texts.themesPage.rateSoon(answered, needed)}`,
     start: 'C’est parti',
     // Les 10 étapes faites
     allDone: (stepCount: number) => `Les ${stepCount} étapes sont faites.`,
@@ -140,7 +140,7 @@ export const texts = {
     roadLabel: 'Les étapes du parcours',
     // Ex. « Étape 6, Premiers secours : en cours »
     stepLabel: (stepNumber: number, themeLabel: string, stateLabel: string) =>
-      `Étape ${stepNumber}, ${themeLabel} : ${stateLabel}`,
+      `Étape ${stepNumber}, ${themeLabel}\u00a0: ${stateLabel}`,
     stepStates: { done: 'faite', current: 'en cours', todo: 'à venir' },
     examLocked: (unlockStep: number) => `Examen blanc à l’étape ${unlockStep}`,
     examUnlocked: 'Examen blanc débloqué',
@@ -155,7 +155,7 @@ export const texts = {
     keyPointsIntro: 'À relire entre les séries, pas pendant une simulation.',
     tipsTitle: 'Conseils du cahier',
     tipsNote:
-      'Ces conseils sont écrits pour le cahier papier : dans l’app, vos réponses sont notées et votre score est calculé automatiquement.',
+      'Ces conseils sont écrits pour le cahier papier\u00a0: dans l’app, vos réponses sont notées et votre score est calculé automatiquement.',
     // Conseils numérotés comme dans le cahier, ex. « 1. Travailler en conditions d’examen »
     tipTitle: (number: number, title: string) => `${number}. ${title}`,
     // Liens vers l'écran, depuis l'Accueil et le bilan d'un examen
@@ -187,31 +187,34 @@ export const texts = {
     // Sous l'explication d'une correction
     // Crédits des images (F-035, M4.5), en bas de l'écran ; tenus à jour avec Docs/CREDITS.md
     creditsTitle: 'Crédits des images',
-    creditSigns: (count: number) => `Panneaux (${count} dessins) : issus du cahier Code Training.`,
+    creditSigns: (count: number) =>
+      `Panneaux (${count} dessins)\u00a0: issus du cahier Code Training.`,
     creditSchemas: (count: number) =>
-      `Schémas des questions de situation (${count}) : dessinés pour l’app Code Training.`,
-    learnMore: 'Pour en savoir plus :',
+      `Schémas des questions de situation (${count})\u00a0: dessinés pour l’app Code Training.`,
+    learnMore: 'Pour en savoir plus\u00a0:',
     allSources: 'les sources officielles et les limites de l’app',
   },
 
   // Texte alternatif des schémas (F-034, M4.5) : décrit la scène sans donner la réponse
   illustrations: {
-    Q0004: 'Schéma : voyant rouge allumé au tableau de bord, un thermomètre au-dessus de vagues.',
+    Q0004:
+      'Schéma\u00a0: voyant rouge allumé au tableau de bord, un thermomètre au-dessus de vagues.',
     Q0176:
-      'Schéma : voyant rouge allumé au tableau de bord, un point d’exclamation dans un cercle entre deux arcs.',
-    Q0217: 'Schéma : voyant rouge allumé au tableau de bord, une burette d’huile avec une goutte.',
+      'Schéma\u00a0: voyant rouge allumé au tableau de bord, un point d’exclamation dans un cercle entre deux arcs.',
+    Q0217:
+      'Schéma\u00a0: voyant rouge allumé au tableau de bord, une burette d’huile avec une goutte.',
     Q0328:
-      'Schéma vu de dessus : route à double sens avec une ligne mixte, la ligne continue du côté de ma voiture, qui suit une autre voiture.',
+      'Schéma vu de dessus\u00a0: route à double sens avec une ligne mixte, la ligne continue du côté de ma voiture, qui suit une autre voiture.',
     Q0252:
-      'Schéma vu de dessus : route à double sens avec une ligne continue, ma voiture derrière un cycliste au bord de la chaussée.',
+      'Schéma vu de dessus\u00a0: route à double sens avec une ligne continue, ma voiture derrière un cycliste au bord de la chaussée.',
     Q0085:
-      'Schéma : feu tricolore au rouge, avec à sa droite une flèche orange clignotante tournée vers la droite.',
+      'Schéma\u00a0: feu tricolore au rouge, avec à sa droite une flèche orange clignotante tournée vers la droite.',
     Q0271:
-      'Schéma : passage à niveau, croix de Saint-André avec son feu rouge qui clignote, demi-barrière levée.',
+      'Schéma\u00a0: passage à niveau, croix de Saint-André avec son feu rouge qui clignote, demi-barrière levée.',
     Q0204:
-      'Schéma vu de dessus : ma voiture arrive à un carrefour à sens giratoire signalé par un cédez-le-passage ; deux voitures circulent sur l’anneau.',
+      'Schéma vu de dessus\u00a0: ma voiture arrive à un carrefour à sens giratoire signalé par un cédez-le-passage\u00a0; deux voitures circulent sur l’anneau.',
     Q0344:
-      'Schéma vu de dessus : intersection sans panneau ni marquage ; ma voiture arrive par le bas, une autre voiture arrive par la droite.',
+      'Schéma vu de dessus\u00a0: intersection sans panneau ni marquage\u00a0; ma voiture arrive par le bas, une autre voiture arrive par la droite.',
   } satisfies Record<IllustratedQuestionId, string>,
 
   // Signaler une erreur (F-025, M4.4) : bouton sous l'explication, e-mail déjà rédigé
@@ -219,17 +222,17 @@ export const texts = {
     button: 'Signaler une erreur',
     // Lu par les lecteurs d'écran : le bouton ouvre une autre app
     opensMail: '(ouvre votre messagerie)',
-    subject: (questionId: string) => `Code Training : erreur possible, question ${questionId}`,
+    subject: (questionId: string) => `Code Training\u00a0: erreur possible, question ${questionId}`,
     // `position` : place de la question vue par l'utilisateur, ex. « Question 12 sur 40 »
     body: (questionId: string, position: string, statement: string) =>
       [
         'Bonjour,',
         '',
-        'Je signale une erreur possible dans cette question :',
+        'Je signale une erreur possible dans cette question\u00a0:',
         `${questionId} (${position})`,
-        `« ${statement} »`,
+        `«\u00a0${statement}\u00a0»`,
         '',
-        'Ce qui me semble faux ou peu clair :',
+        'Ce qui me semble faux ou peu clair\u00a0:',
         '',
         '',
       ].join('\n'),
@@ -282,7 +285,7 @@ export const texts = {
     // Ex. « 53 questions »
     questionCount: (count: number) => `${count} questions`,
     ratesHint:
-      'Le pourcentage : vos réponses justes dans le thème, examens et entraînements compris.',
+      'Le pourcentage\u00a0: vos réponses justes dans le thème, examens et entraînements compris.',
     // Avant 5 réponses, ex. « taux après 5 réponses (2 pour l'instant) »
     rateSoon: (answered: number, needed: number) =>
       `taux après ${needed} réponses (${answered} pour l’instant)`,
@@ -359,19 +362,19 @@ export const texts = {
     start: 'Commencer le test',
     // Test commencé puis quitté, ex. « Test en cours : question 12 sur 40. »
     inProgress: (number: number, total: number) =>
-      `Test en cours : question ${number} sur ${total}.`,
+      `Test en cours\u00a0: question ${number} sur ${total}.`,
     resume: 'Reprendre le test',
     badge: '?',
     kicker: (themeCount: number) => `Test de niveau · ${themeCount} thèmes`,
     label: 'Test de niveau',
     adviceEyebrow: 'Conseil',
     // Ex. « Commencez par : Premiers secours »
-    adviceTitle: (themeLabel: string) => `Commencez par : ${themeLabel}`,
+    adviceTitle: (themeLabel: string) => `Commencez par\u00a0: ${themeLabel}`,
     adviceDetails: (correct: number, total: number) =>
-      `Votre score le plus bas : ${correct} ${correct > 1 ? 'bonnes réponses' : 'bonne réponse'} sur ${total}.`,
+      `Votre score le plus bas\u00a0: ${correct} ${correct > 1 ? 'bonnes réponses' : 'bonne réponse'} sur ${total}.`,
     adviceAction: 'M’entraîner sur ce thème',
     allGoodTitle: 'Tous les thèmes sont acquis',
-    allGoodDetails: 'Aucune erreur : passez un examen blanc, comme le jour J.',
+    allGoodDetails: 'Aucune erreur\u00a0: passez un examen blanc, comme le jour J.',
     allGoodAction: 'Choisir une série',
     themesTitle: 'Vos thèmes, du plus faible au plus fort',
     themeScore: (correct: number, total: number) => `${correct}/${total}`,
@@ -384,11 +387,13 @@ export const texts = {
   pause: {
     title: 'Séance en pause',
     position: (number: number, total: number) => `Question ${number} sur ${total}`,
-    message: 'Votre séance est gardée : vous pourrez la reprendre plus tard depuis l’écran Thèmes.',
-    messageHome: 'Votre test est gardé : vous pourrez le reprendre plus tard depuis l’Accueil.',
+    message:
+      'Votre séance est gardée\u00a0: vous pourrez la reprendre plus tard depuis l’écran Thèmes.',
+    messageHome:
+      'Votre test est gardé\u00a0: vous pourrez le reprendre plus tard depuis l’Accueil.',
     resume: 'Reprendre la séance',
     restart: 'Recommencer depuis le début',
-    restartConfirm: 'Recommencer la séance ? Les réponses déjà données seront effacées.',
+    restartConfirm: 'Recommencer la séance\u00a0? Les réponses déjà données seront effacées.',
     quit: 'Quitter la séance',
   },
 
@@ -398,10 +403,10 @@ export const texts = {
     // Ex. « 15 bonnes réponses sur 20 »
     summary: (score: number, total: number) =>
       `${score} ${score > 1 ? 'bonnes réponses' : 'bonne réponse'} sur ${total}`,
-    allCorrect: 'Aucune erreur : bravo !',
+    allCorrect: 'Aucune erreur\u00a0: bravo\u00a0!',
     // Ex. « 5 erreurs : la correction les reprend. »
     errors: (count: number) =>
-      `${count} ${count > 1 ? 'erreurs' : 'erreur'} : la correction ${count > 1 ? 'les' : 'la'} reprend.`,
+      `${count} ${count > 1 ? 'erreurs' : 'erreur'}\u00a0: la correction ${count > 1 ? 'les' : 'la'} reprend.`,
     seeCorrection: 'Voir la correction',
     newSession: 'Nouvelle séance sur ce thème',
     newReview: 'Nouvelle révision', // révision des erreurs ou espacée
@@ -414,10 +419,10 @@ export const texts = {
     details: (number: number, total: number) => `Question ${number} sur ${total}`,
     resume: 'Reprendre',
     abandon: 'Abandonner',
-    abandonConfirm: 'Abandonner la séance en cours ? Ses réponses seront effacées.',
+    abandonConfirm: 'Abandonner la séance en cours\u00a0? Ses réponses seront effacées.',
     // Lancer un autre thème ou la révision des erreurs pendant une séance en cours
     replaceConfirm: (title: string) =>
-      `Une séance est en cours (${title}). Commencer celle-ci l’abandonnera. Continuer ?`,
+      `Une séance est en cours (${title}). Commencer celle-ci l’abandonnera. Continuer\u00a0?`,
     // Même situation, quand on arrive sans passer par un bouton (geste « retour », adresse)
     conflictTitle: 'Une séance est déjà en cours',
     conflictDetails: (title: string) =>
@@ -440,7 +445,7 @@ export const texts = {
     streak: (days: number) => (days > 1 ? 'jours de suite' : 'jour de suite'),
     listTitle: 'Examens et entraînements',
     empty:
-      'Rien pour l’instant : les examens et les entraînements que vous terminez apparaîtront ici.',
+      'Rien pour l’instant\u00a0: les examens et les entraînements que vous terminez apparaîtront ici.',
     emptyAction: 'Choisir une série',
     // Ex. « 9 déc. 2026, 14:32 » (format court : la ligne tient sur un téléphone)
     date: (timestamp: number) =>
@@ -454,7 +459,7 @@ export const texts = {
     // Étiquette des séances d'entraînement (pas de « réussi » : il n'y a pas de seuil)
     training: 'Entraînement',
     score: (score: number, total: number) => `${score}/${total}`,
-    scoreLabel: (score: number, total: number) => `Score : ${score} sur ${total}`,
+    scoreLabel: (score: number, total: number) => `Score\u00a0: ${score} sur ${total}`,
     backToHistory: 'Retour à l’historique',
     notFound: 'Cet examen n’est pas dans l’historique de cet appareil.',
   },
@@ -468,27 +473,28 @@ export const texts = {
     readoutDetails: (title: string, date: string) => `${title} · ${date}`,
     // Lu par les lecteurs d'écran en arrivant sur la courbe
     label: (count: number, lastScore: number, total: number) =>
-      `Courbe des ${count} derniers examens, dernier score ${lastScore} sur ${total}. Flèches gauche et droite : parcourir les examens.`,
-    passMark: (passMark: number, total: number) => `Seuil de réussite : ${passMark}/${total}`,
+      `Courbe des ${count} derniers examens, dernier score ${lastScore} sur ${total}. Flèches gauche et droite\u00a0: parcourir les examens.`,
+    passMark: (passMark: number, total: number) => `Seuil de réussite\u00a0: ${passMark}/${total}`,
   },
 
   // Indice « prêt pour l'examen » (F-019) en tête de l'historique ; `target` = 38, `total` = 40
   readiness: {
-    title: 'Prêt pour l’examen ?',
+    title: 'Prêt pour l’examen\u00a0?',
     noExam: 'Passez un examen blanc pour obtenir votre indice de préparation.',
     // Après le pourcentage (texts.percent) : « 82 % préparation », comme le prototype
     percentCaption: 'préparation',
     // Ex. « Moyenne des 5 derniers examens : 31/40, pour un objectif de 38 »
     average: (average: number, total: number, count: number, target: number) =>
       count > 1
-        ? `Moyenne des ${count} derniers examens : ${average}/${total}, pour un objectif de ${target}.`
-        : `Votre examen : ${average}/${total}, pour un objectif de ${target}.`,
+        ? `Moyenne des ${count} derniers examens\u00a0: ${average}/${total}, pour un objectif de ${target}.`
+        : `Votre examen\u00a0: ${average}/${total}, pour un objectif de ${target}.`,
     // Ex. « 2 sur 3 séries différentes à 38/40 ou plus »
     seriesProgress: (count: number, needed: number, target: number, total: number) =>
       `${count} sur ${needed} séries différentes à ${target}/${total} ou plus`,
     // Liste des séries qui comptent, ex. « Série 07 : 39/40 »
-    qualifyingTitle: 'Séries réussies à ce niveau :',
-    qualifyingItem: (title: string, score: number, total: number) => `${title} : ${score}/${total}`,
+    qualifyingTitle: 'Séries réussies à ce niveau\u00a0:',
+    qualifyingItem: (title: string, score: number, total: number) =>
+      `${title}\u00a0: ${score}/${total}`,
     ready: 'Prêt pour l’examen',
     readyDetails: (needed: number, window: number) =>
       `${needed} séries différentes réussies à ce niveau parmi vos ${window} derniers examens, comme le conseille le cahier.`,
@@ -515,7 +521,7 @@ export const texts = {
     unknownSeries: 'Cette série n’existe pas.',
     backToSeries: 'Retour aux séries',
     quit: 'Abandonner l’examen',
-    quitConfirm: 'Abandonner l’examen ? Vos réponses seront effacées.',
+    quitConfirm: 'Abandonner l’examen\u00a0? Vos réponses seront effacées.',
     // Ex. « Question 3 sur 40 » (lu par les lecteurs d'écran)
     questionOf: (number: number, total: number) => `Question ${number} sur ${total}`,
     // Petit texte à côté du numéro rond, ex. « QUESTION SUR 40 »
@@ -526,11 +532,11 @@ export const texts = {
       `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
     timerLabel: (seconds: number) =>
       seconds < 60
-        ? `Temps restant : ${seconds} secondes`
-        : `Temps restant : ${Math.floor(seconds / 60)} min ${seconds % 60} s`,
+        ? `Temps restant\u00a0: ${seconds} secondes`
+        : `Temps restant\u00a0: ${Math.floor(seconds / 60)} min ${seconds % 60} s`,
     // Texte alternatif neutre : il ne doit pas donner la réponse (CLAUDE.md, section 4)
     signAlt: 'Panneau de la question',
-    answersLabel: 'Réponses : une ou plusieurs à cocher',
+    answersLabel: 'Réponses\u00a0: une ou plusieurs à cocher',
     validate: 'Valider',
     // Navigation libre (chrono 30 min au total)
     previous: 'Précédente',
@@ -538,8 +544,8 @@ export const texts = {
     finish: 'Terminer',
     finishConfirm: (unanswered: number) =>
       unanswered === 0
-        ? 'Terminer l’examen et voir le résultat ?'
-        : `Terminer l’examen ? ${unanswered} question${unanswered > 1 ? 's' : ''} sans réponse.`,
+        ? 'Terminer l’examen et voir le résultat\u00a0?'
+        : `Terminer l’examen\u00a0? ${unanswered} question${unanswered > 1 ? 's' : ''} sans réponse.`,
   },
 
   // Écran « Prêt ? » avant un examen : choix du chrono (F-004)
@@ -550,7 +556,7 @@ export const texts = {
     timerModes: {
       perQuestion: {
         label: '20 s par question',
-        hint: 'Comme le jour de l’examen : pas de retour en arrière.',
+        hint: 'Comme le jour de l’examen\u00a0: pas de retour en arrière.',
       },
       global: {
         label: '30 min au total',
@@ -567,7 +573,7 @@ export const texts = {
     start: 'Commencer',
     // Lancer un autre examen alors qu'un examen est en cours l'abandonne ; `title` : examTitle
     replaceConfirm: (title: string) =>
-      `Un examen est en cours (${title}). Commencer celui-ci l’abandonnera. Continuer ?`,
+      `Un examen est en cours (${title}). Commencer celui-ci l’abandonnera. Continuer\u00a0?`,
   },
 
   // Carte « Nouvel examen » en haut de la liste des séries (F-002), d'après le prototype
@@ -586,23 +592,23 @@ export const texts = {
       `Question ${number} sur ${total} · ${timerLabel}`,
     resume: 'Reprendre',
     abandon: 'Abandonner',
-    abandonConfirm: 'Abandonner l’examen en cours ? Vos réponses seront effacées.',
+    abandonConfirm: 'Abandonner l’examen en cours\u00a0? Vos réponses seront effacées.',
   },
 
   result: {
     verdict: {
-      green: 'Feu vert !',
+      green: 'Feu vert\u00a0!',
       orange: 'Feu orange',
       red: 'Feu rouge',
     },
     message: {
-      green: 'Examen réussi : avec ce score, vous auriez votre code.',
+      green: 'Examen réussi\u00a0: avec ce score, vous auriez votre code.',
       orange: (missing: number) =>
-        `Presque ! Il manque ${missing} ${missing > 1 ? 'points' : 'point'} pour réussir.`,
+        `Presque\u00a0! Il manque ${missing} ${missing > 1 ? 'points' : 'point'} pour réussir.`,
       red: (passMark: number) =>
-        `Pas encore : il faut ${passMark} bonnes réponses. La correction vous aidera à progresser.`,
+        `Pas encore\u00a0: il faut ${passMark} bonnes réponses. La correction vous aidera à progresser.`,
     },
-    scoreLabel: (score: number, total: number) => `Score : ${score} sur ${total}`,
+    scoreLabel: (score: number, total: number) => `Score\u00a0: ${score} sur ${total}`,
     passMark: (mark: number) => `Seuil ${mark}`,
     faults: (count: number) => (count > 1 ? 'fautes' : 'faute'),
     unanswered: 'sans réponse',
@@ -623,7 +629,7 @@ export const texts = {
     filterErrors: (count: number) => `Erreurs (${count})`,
     filterAll: (count: number) => `Toutes (${count})`,
     backToResult: 'Retour au résultat',
-    why: 'Pourquoi ?',
+    why: 'Pourquoi\u00a0?',
     correct: 'Juste',
     wrong: 'Faux',
     noAnswer: 'Aucune réponse donnée (temps écoulé).',

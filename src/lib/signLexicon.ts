@@ -96,7 +96,7 @@ export function getSignEntries(): SignEntry[] {
 
 // Texte comparable pour la recherche : minuscules, sans accents, apostrophes droites.
 // Ainsi « dos d'ane » trouve « dos-d’âne » et « ARRET » trouve « Arrêt ».
-export function normalizeForSearch(text: string): string {
+function normalizeForSearch(text: string): string {
   return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '') // accents détachés par NFD

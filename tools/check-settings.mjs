@@ -48,7 +48,10 @@ function runIndexScript(script, saved, systemPrefersDark) {
   return documentElement.dataset
 }
 
-/** Le script de index.html et l'app affichent le même thème et la même taille, dans tous les cas. */
+/**
+ * Le script de index.html et l'app affichent le même thème et la même taille, pour toutes les
+ * valeurs que l'app enregistre et quand rien n'est enregistré (ou que le stockage est refusé).
+ */
 export function checkIndexScript({ appearance }, check, root) {
   const html = readFileSync(join(root, 'index.html'), 'utf8')
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? ''
@@ -77,6 +80,48 @@ export function checkIndexScript({ appearance }, check, root) {
   check(
     script !== '' && mismatches.length === 0,
     `réglages : le script de index.html donne le même thème et la même taille que l’app (${cases.length} cas)`,
+  )
+}
+
+/**
+ * Barre du haut du téléphone (audit n°04, BUG-01) : index.html a la balise theme-color, et
+ * changer de thème lui donne la couleur de fond du thème. On imite le navigateur : la couleur
+ * de fond « lue dans global.css » dépend ici du thème posé sur <html>.
+ */
+export function checkThemeColor({ appearance }, check, root) {
+  const html = readFileSync(join(root, 'index.html'), 'utf8')
+  const themeColorTag = {
+    content: '#f1e5d1',
+    setAttribute(name, value) {
+      this[name] = value
+    },
+  }
+  const documentElement = { dataset: {} }
+  const backgrounds = { light: '#f1e5d1', dark: '#1e1f27' }
+  globalThis.window = { matchMedia: () => ({ matches: false }) }
+  globalThis.document = { documentElement, querySelector: () => themeColorTag }
+  globalThis.getComputedStyle = () => ({
+    getPropertyValue: (name) =>
+      name === '--color-background' ? ` ${backgrounds[documentElement.dataset.theme]}` : '',
+  })
+  const shown = {}
+  try {
+    for (const choice of ['dark', 'light']) {
+      globalThis.localStorage = undefined
+      appearance.changeTheme(choice)
+      shown[choice] = themeColorTag.content
+    }
+  } finally {
+    delete globalThis.window
+    delete globalThis.document
+    delete globalThis.getComputedStyle
+    delete globalThis.localStorage
+  }
+  check(
+    html.includes('<meta name="theme-color" content="#f1e5d1" />') &&
+      shown.dark === '#1e1f27' &&
+      shown.light === '#f1e5d1',
+    'réglages : la barre du haut du téléphone prend la couleur de fond du thème (sombre, puis clair)',
   )
 }
 

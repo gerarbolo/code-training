@@ -15,7 +15,8 @@
 //    app installable et hors ligne (fichiers gardés, manifest, icônes) : tools/check-pwa.mjs ;
 //    accessibilité (titre d'onglet de chaque écran, contour clavier dans les panneaux bleus) :
 //    tools/check-accessibility.mjs ; textes légaux (liens, typographie, accès depuis Réglages,
-//    « noindex ») : tools/check-legal.mjs.
+//    « noindex ») : tools/check-legal.mjs ; typographie de tous les textes de l'interface :
+//    tools/check-texts.mjs.
 // 2. Les 80 séries telles que l'app les affiche, comparées au texte du PDF : énoncé,
 //    ordre des réponses et bonnes réponses de chacune des 3 200 questions (M1.1),
 //    et conseil de fin de série (M1.3) ; fiches « Repères essentiels » (p. 3) et conseils
@@ -42,9 +43,15 @@ import { checkSignEntries, checkSignGroups, checkSignSearch } from './check-sign
 import { checkIllustrations } from './check-illustrations.mjs'
 import { checkPageTitles, checkPanelFocus } from './check-accessibility.mjs'
 import { checkLegalAccess, checkLegalTexts } from './check-legal.mjs'
+import { checkInterfaceSpacing } from './check-texts.mjs'
 import { checkInstallableApp } from './check-pwa.mjs'
 import { checkErrorReport } from './check-report.mjs'
-import { checkIndexScript, checkSettingsParsing, checkSettingsStyles } from './check-settings.mjs'
+import {
+  checkIndexScript,
+  checkSettingsParsing,
+  checkSettingsStyles,
+  checkThemeColor,
+} from './check-settings.mjs'
 import { checkQuestionSources } from './check-sources.mjs'
 import { checkAttempts, checkBestResults, checkExamTimes } from './check-history.mjs'
 import { checkLevelTest } from './check-level.mjs'
@@ -302,11 +309,13 @@ try {
   checkSettingsParsing(app, check)
   checkIndexScript(app, check, ROOT)
   checkSettingsStyles(app, check, ROOT)
+  checkThemeColor(app, check, ROOT)
   await checkInstallableApp(check, ROOT)
   checkPageTitles(app, check, ROOT)
   checkPanelFocus(check, ROOT)
   checkLegalTexts(app, check, ROOT)
   checkLegalAccess(check, ROOT)
+  checkInterfaceSpacing(app, check)
   console.log('2. Les 80 séries et les pages Repères et conseils comparées au PDF')
   checkAllSeries(app, pdfSeries)
   checkGuidePages(app)

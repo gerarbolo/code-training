@@ -17,17 +17,9 @@
   font-weight: 800;
 }
 
-/* Champ de 50 px de haut, bord anthracite épais, comme le formulaire de date d'examen */
+/* Champ de recherche : style commun .text-input (global.css), écarté de l'aide au-dessus */
 .input {
-  width: 100%;
-  min-height: 50px;
   margin-top: var(--space-s);
-  padding: 0 14px;
-  border: var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
 }
 
 .count {

@@ -46,7 +46,7 @@ export function ExamDateForm({ initial, today, onSave, onCancel, onClear }: Exam
         <input
           id={ids.date}
           type="date"
-          className={styles.input}
+          className="text-input"
           min={today}
           value={date}
           onChange={(event) => setDate(event.target.value)}
@@ -64,7 +64,7 @@ export function ExamDateForm({ initial, today, onSave, onCancel, onClear }: Exam
         <input
           id={ids.place}
           type="text"
-          className={styles.input}
+          className="text-input"
           maxLength={PLACE_MAX_LENGTH}
           autoComplete="off"
           value={place}

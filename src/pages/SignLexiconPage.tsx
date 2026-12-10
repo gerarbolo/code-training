@@ -45,7 +45,7 @@ export function SignLexiconPage() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         aria-describedby={ids.hint}
-        className={styles.input}
+        className={`text-input ${styles.input}`}
       />
       {/* Annoncé par les lecteurs d'écran à chaque frappe : combien de panneaux restent */}
       <p className={styles.count} aria-live="polite">

@@ -44,14 +44,31 @@ export function loadTextSize(): TextSize {
   return parseTextSize(readItem(TEXT_SIZE_KEY))
 }
 
-/** Montre le thème choisi sur la page. */
-export function applyTheme(choice: ThemeChoice): void {
+/** Montre le thème choisi sur la page, et dans la barre du haut du téléphone. */
+function applyTheme(choice: ThemeChoice): void {
   const systemPrefersDark = window.matchMedia(DARK_SYSTEM_QUERY).matches
   document.documentElement.dataset.theme = resolveTheme(choice, systemPrefersDark)
+  applyThemeColor()
+}
+
+/**
+ * Barre du haut du téléphone (Android, app installée) : de la couleur du fond de l'écran.
+ * Le manifest n'en connaît qu'une (le sable) : sans cela, la barre resterait claire au-dessus
+ * de l'app en mode sombre (audit n°04, BUG-01). La couleur est lue dans global.css
+ * (--color-background), pour ne pas la recopier ici.
+ */
+function applyThemeColor(): void {
+  const themeColorTag = document.querySelector('meta[name="theme-color"]')
+  const background = getComputedStyle(document.documentElement)
+    .getPropertyValue('--color-background')
+    .trim()
+  if (themeColorTag !== null && background !== '') {
+    themeColorTag.setAttribute('content', background)
+  }
 }
 
 /** Montre la taille de texte choisie sur la page. */
-export function applyTextSize(size: TextSize): void {
+function applyTextSize(size: TextSize): void {
   document.documentElement.dataset.textSize = size
 }
 

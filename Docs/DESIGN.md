@@ -98,6 +98,8 @@ Repris des écrans du prototype. ✅ = déjà dans l'app.
 - ✅ **En-tête** : « CODE TRAINING » en Archivo Black capitales, filet de 2 px dessous ; à droite, le lien « Réglages » (M5.1, même style que les onglets : 600, et 800 souligné sur l'écran Réglages ; passe à la ligne, calé à droite, si le texte très grand ne tient pas). Le prototype y mettait une info courte (série en cours, « 6 jours de suite »).
   Sur les écrans plein écran (résultat, bilan), le même en-tête est le composant `ScreenHeader`.
 - ✅ **Bouton-lien** (classe globale `.text-button`) : texte 16 px/800 souligné (décalage 4 px), sans fond ni bord, 44 px de haut ; pour les actions secondaires, moins visibles qu'un bouton : « Abandonner » (blanc sur le panneau bleu), « Quitter la séance », « Effacer ma date », « Modifier » (anthracite sur la plaque jaune, sans marge, contour de focus anthracite).
+- ✅ **Champ de saisie** (classe globale `.text-input`, audit n°04) : 50 px de haut, bord anthracite de 2 px, coins de `--radius-panel`, fond `--color-surface` ; date et lieu d'examen, recherche du lexique.
+- ✅ **Panneau bleu nuit** (classes globales `.navy-panel` et `.navy-panel-inner`, audit n°04) : fond bleu nuit, marge de 4 px, liseré blanc de 3 px à l'intérieur ; contour clavier blanc pour tout ce qu'il contient (K-016). Utilisé par `InfoPanel` et `RememberPanel` ; tout nouveau panneau bleu qui contient un bouton ou un lien le reprend.
 - ✅ **Petit titre de section** (classe globale `.section-title`) : Archivo 16 px/800, capitales espacées de 0,1 em, filet de 2 px dessous (« EXAMENS ET ENTRAÎNEMENTS », « VOS THÈMES, DU PLUS FAIBLE AU PLUS FORT »).
 - ✅ **Écran de message** (`MessageScreen`) : titre en Archivo Black, une phrase, puis les boutons empilés (« Cette série n'existe pas », « Aucune erreur à revoir », « Une séance est déjà en cours » avec « Reprendre la séance en cours » en vert et « Commencer la nouvelle séance » en contour).
 - ✅ **Barre d'onglets** : en bas, liens texte séparés du contenu par un filet de 2 px ; onglet actif en graisse 800 **et** souligné. Sous 368 px de large, les onglets se répartissent la largeur (8 px au moins entre eux) et passent à la ligne en dernier recours, pour ne jamais faire défiler la page de côté (K-010). Prototype : Parcours · Examens · Thèmes · Profil ; l'app a pour l'instant Accueil · Séries · Thèmes · Historique.
@@ -158,10 +160,13 @@ D'après le prototype : vouvoiement ; boutons à l'infinitif ou à la 1re person
 ## Animations
 Sobres et courtes, jamais pendant la lecture d'une question. Respecter le réglage « réduire les animations » du téléphone.
 
+## Barre du haut du téléphone
+App installée : la barre prend la couleur du fond de l'écran (`--color-background` : sable en clair, `#1e1f27` en sombre), mise à jour à chaque changement de thème (audit n°04). Le manifest garde le sable pour l'écran d'ouverture.
+
 ## Accessibilité
 Objectif WCAG AA (M5.3) : contrastes, parcours complet au clavier, lecteur d'écran, texte alternatif pour chaque image (la signification du panneau ne doit pas être donnée dans le texte alternatif pendant un examen), taille du texte réglable.
 
-Vérifié le 2026-12-10 (M5.3) : tous les textes au contraste AA en clair et en sombre. **Contour clavier** : 3 px `--color-focus` (bleu nuit en clair, ciel en sombre), décalé de 2 px ; **blanc à l'intérieur des panneaux bleu nuit** (`InfoPanel`, `RememberPanel`), où le bleu nuit serait invisible ; contraste d'au moins 3:1 avec le fond autour, partout. Titre d'onglet par écran : « Séries · Code Training » (« Code Training » seul pour l'Accueil).
+Vérifié le 2026-12-10 (M5.3) : tous les textes au contraste AA en clair et en sombre. **Contour clavier** : 3 px `--color-focus` (bleu nuit en clair, ciel en sombre), décalé de 2 px ; **blanc à l'intérieur des panneaux bleu nuit** (classe `.navy-panel` : `InfoPanel`, `RememberPanel`), où le bleu nuit serait invisible ; contraste d'au moins 3:1 avec le fond autour, partout. Titre d'onglet par écran : « Séries · Code Training » (« Code Training » seul pour l'Accueil).
 
 ## Fichiers de Docs/Design/
 | Fichier | Contenu |

@@ -1,7 +1,8 @@
 // Écran « Repères et conseils » (F-021, F-022, M4.1) : les 6 fiches « Repères essentiels »
 // (cahier p. 3) puis les 5 conseils du mode d'emploi (cahier p. 2), mot pour mot (choix de
 // l'utilisateur du 2026-12-10). Ouvert depuis l'Accueil, le bilan d'un examen et la plaque de
-// date d'examen la veille. Des liens mènent au lexique des panneaux (M4.2) et aux sources (M4.3). `npm run check` compare ces textes au PDF.
+// date d'examen la veille. Des liens mènent au lexique des panneaux (M4.2) et aux sources (M4.3).
+// `npm run check` compare ces textes au PDF.
 
 import { ButtonLink } from '../components/ButtonLink'
 import { GuideCard } from '../components/GuideCard'

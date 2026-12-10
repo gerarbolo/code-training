@@ -180,8 +180,6 @@ a {
   white-space: nowrap;
 }
 
-/* Petit titre de section en capitales sur filet épais (historique, détail du test de niveau),
-   d'après le prototype ; chaque écran règle ses marges. */
 /* Bouton ou lien qui a l'air d'un lien souligné (« Abandonner », « Quitter la séance »,
    « Modifier », « Relire les Repères essentiels ») : action secondaire, moins visible qu'un vrai
    bouton ; zone à toucher de 44 px. Chaque composant ajoute sa couleur et sa place. */
@@ -201,6 +199,8 @@ a {
   cursor: pointer;
 }
 
+/* Petit titre de section en capitales sur filet épais (historique, détail du test de niveau),
+   d'après le prototype ; chaque écran règle ses marges. */
 .section-title {
   border-bottom: var(--border);
   font-family: var(--font-body);
@@ -208,4 +208,37 @@ a {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Champ de saisie : 50 px de haut, bord anthracite épais (date d'examen, recherche dans le
+   lexique des panneaux). Chaque écran règle ses marges. */
+.text-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* Panneau bleu nuit à liseré blanc (prototype, Examens.html) : InfoPanel et RememberPanel.
+   Le cadre extérieur (.navy-panel) entoure un cadre intérieur (.navy-panel-inner) ; chaque
+   composant ajoute ses marges et l'espacement de son contenu. */
+.navy-panel {
+  padding: 4px;
+  /* extérieur = intérieur + marge : les deux courbes restent parallèles */
+  border-radius: calc(var(--radius-l) + 4px);
+  background: var(--color-panel);
+  color: var(--color-panel-text);
+  /* Contour clavier blanc à l'intérieur du panneau : bleu nuit sur bleu nuit, il serait
+     invisible en mode clair (M5.3, K-016 : contraste 1:1 mesuré ; il faut 3:1). Tout nouveau
+     panneau bleu qui contient un bouton ou un lien utilise donc cette classe. */
+  --color-focus: var(--color-panel-text);
+}
+
+.navy-panel-inner {
+  border: 3px solid var(--color-panel-text);
+  border-radius: var(--radius-l);
 }
