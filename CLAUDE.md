@@ -2,7 +2,7 @@
 
 Web app publique d'examens blancs du code de la route (permis B, France), construite à partir du cahier PDF de l'auteur (`../Ressources/Code_Training_80_examens_corriges.pdf`) : 500 questions uniques, 80 séries de 40 questions, 10 thèmes, 30 panneaux.
 
-Stack : React + TypeScript + Vite, React Router, PWA (`vite-plugin-pwa`) ; contenu en JSON intégré à l'app ; progression dans le navigateur (IndexedDB) ; plus tard comptes facultatifs et synchronisation (Supabase proposé), hébergement sur GitHub Pages (en ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/, mise en ligne automatique à chaque envoi sur `main`).
+Stack : React + TypeScript + Vite, React Router, PWA (`vite-plugin-pwa`) ; contenu en JSON intégré à l'app ; progression dans le navigateur (IndexedDB) ; comptes facultatifs et synchronisation reportés (M7 ; usage personnel décidé le 2026-12-10), hébergement sur GitHub Pages (en ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/, mise en ligne automatique à chaque envoi sur `main`).
 
 ---
 

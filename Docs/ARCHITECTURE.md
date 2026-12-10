@@ -3,7 +3,7 @@
 Dernière mise à jour : 2026-12-10
 
 ## Vue d'ensemble
-Code Training est une application web pensée d'abord pour le téléphone, installable comme une app (PWA) et utilisable hors ligne. Les questions ne viennent pas d'un serveur : elles sont extraites une fois pour toutes du PDF du cahier par des scripts (`tools/`), enregistrées en JSON dans `src/data/`, puis intégrées à l'application. La progression de l'utilisateur est gardée dans son navigateur. Plus tard, un service en ligne (Supabase proposé) ajoutera des comptes facultatifs et la synchronisation entre appareils.
+Code Training est une application web pensée d'abord pour le téléphone, installable comme une app (PWA) et utilisable hors ligne. Les questions ne viennent pas d'un serveur : elles sont extraites une fois pour toutes du PDF du cahier par des scripts (`tools/`), enregistrées en JSON dans `src/data/`, puis intégrées à l'application. La progression de l'utilisateur est gardée dans son navigateur. Des comptes facultatifs avec synchronisation (Supabase proposé) sont reportés en M7 : l'app sert pour l'instant à l'usage personnel de l'utilisateur (décision du 2026-12-10).
 
 État au 2026-12-09 : la chaîne d'extraction et les données existent (M0.1) ; le socle de l'application existe (M0.3) : chargement des données, navigation, style provisoire.
 
@@ -17,7 +17,7 @@ Code Training est une application web pensée d'abord pour le téléphone, insta
 | App installable | vite-plugin-pwa | 2.0 | Installation sur l'écran d'accueil et fonctionnement hors ligne (M5.2) |
 | Données de contenu | Fichiers JSON | — | Questions, séries, repères, sources ; intégrés à l'app |
 | Progression locale | IndexedDB via `idb-keyval` (historique) ; `localStorage` (examen en cours, chrono choisi, date d'examen) | idb-keyval 6.3 | Petite base de données dans le navigateur, sans serveur ni compte |
-| Comptes et synchro | Supabase (proposé) | M6 | Comptes facultatifs et synchronisation |
+| Comptes et synchro | Supabase (proposé si repris) | M7 | Reportés le 2026-12-10 : usage personnel, progression en local |
 | Hébergement | GitHub Pages (dépôt public), mise en ligne par GitHub Actions | M6.1 | Sert l'app à l'adresse https://gerarbolo.github.io/code-training/ (dépôt https://github.com/gerarbolo/code-training) ; gratuit ; reconstruit et republie l'app à chaque envoi sur la branche `main` |
 | Extraction | Swift + PDFKit (inclus dans macOS), Node.js 24 | Node v24.23.0 | Scripts de `tools/` qui lisent le PDF |
 
@@ -260,7 +260,7 @@ flowchart LR
   DATA --> APP[Application React]
   IMG --> APP
   APP <--> IDB[(IndexedDB : progression)]
-  APP <-.-> SUPA[(Supabase, M6)]
+  APP <-.-> SUPA[(Supabase, reporté en M7)]
 ```
 
 ## Flux de données
@@ -311,7 +311,7 @@ Exemple : `order: ["C","A","D","B"]` signifie qu'en position A on affiche l'opti
 - Les scripts Swift ne fonctionnent que sur macOS.
 - Lancer l'app en développement : `npm run dev` (adresse locale et adresse Wi-Fi affichées dans le terminal ; pas de mode hors ligne). Construire la version en ligne : `npm run build` (dossier `dist/`, avec `sw.js` et `manifest.webmanifest`) ; l'essayer : `npm run preview` (http://localhost:4173/code-training/). Le service worker ne s'active que sur https ou `localhost` : pas sur l'adresse Wi-Fi en http. Contrôles : `npm run lint`, `npm run format`, `npm run check`.
 - La taille du fichier JavaScript (≈ 720 Ko, ≈ 150 Ko compressé) vient surtout des 500 questions embarquées pour le hors-ligne ; le seuil d'alerte de Vite est relevé à 900 Ko dans `vite.config.ts`.
-- Variables d'environnement : aucune pour l'instant (Supabase en M6).
+- Variables d'environnement : aucune (Supabase reporté en M7).
 
 ## Décisions techniques
 | Date | Décision | Raison | Alternatives écartées |

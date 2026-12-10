@@ -14,13 +14,13 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | Entraînement | 5 | 0 | 2 | 3 | 0 | 5 |
 | Progression | 8 | 0 | 4 | 4 | 0 | 8 |
 | Pédagogie | 5 | 0 | 1 | 4 | 0 | 4 |
-| Comptes et données | 4 | 1 | 3 | 0 | 0 | 1 |
+| Comptes et données | 4 | 1 | 0 | 0 | 3 | 1 |
 | Contenu et administration | 3 | 2 | 0 | 0 | 1 | 2 |
 | Médias | 3 | 1 | 0 | 2 | 0 | 2 |
 | Confort, accessibilité, PWA | 7 | 1 | 6 | 0 | 0 | 7 |
 | Mise en ligne et légal | 3 | 0 | 3 | 0 | 0 | 3 |
 | Plus tard | 4 | 0 | 0 | 0 | 4 | 0 |
-| **Total** | **52** | **12** | **21** | **14** | **5** | **42** |
+| **Total** | **52** | **12** | **18** | **14** | **8** | **42** |
 
 ## Examens
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
@@ -79,9 +79,9 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
 |---|---|---|---|---|---|
 | F-026 | Tout fonctionne sans compte : la progression est gardée sur l'appareil | 🔴 | ✅ | M1.5 | IndexedDB (historique) et localStorage (examen en cours, chrono) ; survit à la fermeture du navigateur |
-| F-027 | L'utilisateur peut créer un compte (facultatif), se connecter et réinitialiser son mot de passe | 🟠 | 📝 | M6.3 | Jamais imposé au démarrage : proposé depuis le Profil (décidé le 2026-12-09) |
-| F-028 | Avec un compte, la progression est synchronisée entre téléphone et ordinateur | 🟠 | 📝 | M6.4 | Fusion avec la progression locale existante |
-| F-029 | L'utilisateur peut exporter ou supprimer ses données et son compte | 🟠 | 📝 | M6.4 | RGPD |
+| F-027 | L'utilisateur peut créer un compte (facultatif), se connecter et réinitialiser son mot de passe | ⚪ | 📝 | M7 | Reporté le 2026-12-10 (usage personnel, progression en local). Si repris : e-mail + mot de passe (choix du 2026-12-10), Supabase |
+| F-028 | Avec un compte, la progression est synchronisée entre téléphone et ordinateur | ⚪ | 📝 | M7 | Reporté le 2026-12-10 ; fusion avec la progression locale existante |
+| F-029 | L'utilisateur peut exporter ou supprimer ses données et son compte | ⚪ | 📝 | M7 | Reporté le 2026-12-10 ; RGPD |
 
 ## Contenu et administration
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
@@ -132,7 +132,7 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 - **Thèmes** : le PDF ne donne pas le thème de chaque question. Le classement actuel est déduit (8 thèmes sur 10 respectent « 4 par série »). Le fichier source du cahier permettrait un classement exact.
 - Nom définitif de l'app (« Code Training » provisoire).
 - Modèle économique (gratuit, freemium, payant).
-- Service de comptes (proposition : Supabase). Hébergeur choisi le 2026-12-10 : GitHub Pages.
+- Usage : personnel, pas de publication prévue (décision du 2026-12-10) ; comptes reportés en M7 (Supabase si repris). Hébergeur : GitHub Pages.
 - Visibilité sur Google : app cachée pour l'instant (`noindex`, choix du 2026-12-10) ; à revoir quand le nom définitif sera choisi.
 - Adresse de contact des textes légaux (`CONTACT_EMAIL`, `src/lib/contact.ts`), peut-être la même que celle des signalements.
 - Adresse e-mail qui reçoit les signalements d'erreur (canal décidé le 2026-12-10 : e-mail pré-rempli ; à renseigner dans `REPORT_EMAIL`, `src/lib/errorReport.ts`).

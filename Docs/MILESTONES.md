@@ -11,8 +11,8 @@ Dernière mise à jour : 2026-12-10
 | M3 | Progression | F-017 à F-020, F-049, F-051 | 5/5 | | ✅ |
 | M4 | Pédagogie et médias | F-021 à F-025, F-034, F-035, F-045 | 4/5 | | 🚧 |
 | M5 | Confort, PWA, accessibilité | F-037 à F-042 | 3/3 | | ✅ |
-| M6 | Mise en ligne et comptes | F-027 à F-029, F-043, F-044 | 2/4 | 🔍 | 🚧 |
-| M7 | Plus tard | F-032, F-046 à F-048, F-052 | — | | 📝 |
+| M6 | Mise en ligne | F-043, F-044 | 2/2 | 🔍 | ✅ |
+| M7 | Plus tard | F-027 à F-029, F-032, F-046 à F-048, F-052 | — | | 📝 |
 
 Statuts : 📝 À faire · 🚧 En cours · ✅ Fait
 
@@ -413,10 +413,10 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 
 ---
 
-## M6 — Mise en ligne et comptes
-**Objectif** : ouvrir l'app au public, avec comptes facultatifs.
+## M6 — Mise en ligne
+**Objectif** : mettre l'app en ligne (https) pour l'installer sur le téléphone, avec ses textes légaux. Les comptes (F-027 à F-029) sont reportés en M7 (décision du 2026-12-10).
 **Dépend de** : M1 à M5
-**Fonctionnalités** : F-027 à F-029, F-043, F-044
+**Fonctionnalités** : F-043, F-044
 
 ### M6.1 — Hébergement · ✅
 - **Fonctionnalités** : F-043
@@ -443,27 +443,20 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Critère de fin** : pages accessibles depuis l'app (choix : depuis Réglages, présent en haut de chaque écran).
 - **Terminée le** : 2026-12-10
 
-### M6.3 — Comptes facultatifs · 📝
-- **Fonctionnalités** : F-027
-- **Tâches** : [ ] Inscription, connexion, mot de passe oublié (Supabase proposé)
-- **Critère de fin** : un compte de test se crée, se connecte et récupère son mot de passe.
-- **Terminée le** : —
-
-### M6.4 — Synchronisation et données personnelles · 📝
-- **Fonctionnalités** : F-028, F-029
-- **Tâches** : [ ] Synchronisation, fusion avec la progression locale, export et suppression
-- **Critère de fin** : la progression faite sur téléphone apparaît sur ordinateur avec le même compte.
-- **Terminée le** : —
+### M6.3 et M6.4 — Comptes et synchronisation · reportées en M7 (2026-12-10)
+- **Décision de l'utilisateur (2026-12-10)** : l'app sert à l'usage personnel de l'utilisateur, sur son téléphone Android, sans publication prévue. La progression reste en local : pas de compte ni de Supabase (F-027 à F-029 passent en M7).
+- **Éléments vérifiés le 2026-12-10, utiles si les comptes reviennent** : Supabase gratuit se met en pause après une semaine d'inactivité ; son envoi d'e-mails intégré ne sert qu'aux membres de l'équipe du projet (2 par heure, « pas fait pour la production »), d'où un service d'e-mails à brancher (Resend exige un nom de domaine ; Brevo non vérifié) ; région Paris possible ; contrat RGPD (DPA) proposé.
+- **Accès à l'app** : l'utilisateur veut être seul à s'en servir, mais garde l'hébergement actuel (adresse non diffusée, cachée des moteurs de recherche, dépôt public). Vérifié : avec GitHub gratuit, rendre le dépôt privé dépublie le site ; un site Pages privé demande GitHub Enterprise Cloud. Piste écartée pour l'instant : Cloudflare Pages + Cloudflare Access (code par e-mail, limites gratuites non vérifiées) ; changer d'adresse ferait repartir de zéro la progression du téléphone.
 
 **Risques**
 - Les identifiants de questions (`Q0001`…) doivent rester figés : la progression enregistrée y fait référence.
 
 🔍 **Audit de code en fin de milestone** (skill `code-audit`)
 
-**Terminée le** : —
+**Terminée le** : 2026-12-10
 
 ---
 
 ## M7 — Plus tard
 **Objectif** : évolutions après l'ouverture au public ; sous-étapes à définir le moment venu.
-**Fonctionnalités** : F-032 (back-office), F-046 (espace auto-école), F-047 (monétisation), F-048 (traductions), F-052 (rappel quotidien)
+**Fonctionnalités** : F-027 à F-029 (comptes et synchronisation, reportés le 2026-12-10), F-032 (back-office), F-046 (espace auto-école), F-047 (monétisation), F-048 (traductions), F-052 (rappel quotidien)
