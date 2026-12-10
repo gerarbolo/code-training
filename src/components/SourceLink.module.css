@@ -1,5 +1,0 @@
-/* Ligne sous l'explication : texte courant, le lien porte le soulignement. */
-
-.line {
-  margin: var(--space-xs) 0 0;
-}

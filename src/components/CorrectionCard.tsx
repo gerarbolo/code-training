@@ -1,5 +1,6 @@
 // Correction d'une question (F-007) : numéro, thème, juste ou faux, énoncé, image,
-// réponses avec leur état, l'explication du cahier (« Pourquoi ? »), sa source (F-024) et « Signaler une erreur » (F-025).
+// réponses avec leur état, l'explication du cahier (« Pourquoi ? ») et « Signaler une erreur »
+// (F-025).
 
 import type { DisplayedQuestion } from '../lib/content'
 import type { Letter } from '../types/content'
@@ -9,7 +10,6 @@ import { QuestionNumber } from './QuestionNumber'
 import { ReportErrorLink } from './ReportErrorLink'
 import { QuestionIllustration } from './QuestionIllustration'
 import { SignImage } from './SignImage'
-import { SourceLink } from './SourceLink'
 import styles from './CorrectionCard.module.css'
 
 type CorrectionCardProps = {
@@ -52,7 +52,6 @@ export function CorrectionCard({
       <p className={styles.why}>
         <strong>{texts.correction.why}</strong> {question.explanation}
       </p>
-      <SourceLink question={question} />
       <ReportErrorLink question={question} position={texts.exam.questionOf(number, total)} />
     </article>
   )

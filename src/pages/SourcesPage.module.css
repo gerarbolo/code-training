@@ -20,11 +20,6 @@
   list-style: none;
 }
 
-.note {
-  margin: var(--space-s) 0 0;
-  color: var(--color-text-muted);
-}
-
 /* Crédits : liste simple à puces, texte courant */
 .credits {
   margin: var(--space-s) 0 0;

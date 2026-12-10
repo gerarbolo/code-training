@@ -69,27 +69,10 @@ Reprises du mode d'emploi du cahier :
 - Une réponse ne doit jamais renvoyer à une autre (« A et B », « toutes les réponses ci-dessus ») : l'examen aléatoire (F-002) mélange l'ordre des réponses. Vérifié le 2026-12-09 : aucune des 500 questions n'en contient.
 - Chaque thème doit garder au moins 4 questions : l'examen aléatoire en tire 4 par thème (aujourd'hui, 27 au minimum).
 
-## Sources officielles des corrections (M4.3)
-Le cahier liste 9 sources (p. 6) sans dire quelle question s'appuie sur laquelle. Dans l'app, une question est reliée à une source seulement quand son sujet correspond clairement à la page source (choix de l'utilisateur du 2026-12-10, « liens ciblés »). Le sujet est cherché dans l'énoncé et les bonnes réponses, par les règles de `src/lib/questionSources.ts` ; les autres questions renvoient à l'écran « Sources et limites ». Pages sources lues le 2026-12-10 :
-- **Service Public** (vitesse, contrôle technique, ceinture et siège auto, équipements) et **Croix-Rouge** : lues en entier.
-- **Inter-files** : page arrivée vide à la lecture automatique ; sujet confirmé par son titre, règle (50 km/h, 30 km/h si une file est arrêtée) confirmée par d'autres sources.
-- **Art. R412-12** : Légifrance refuse la lecture automatique ; contenu (distance de sécurité d'au moins deux secondes) confirmé par d'autres sources.
-- **Arrêté du 18 juillet 2019, art. 5** : non vérifié (Légifrance refuse la lecture automatique, aucune autre source trouvée) ; aucune question reliée.
-- **Module officiel** : un quiz, sans règle écrite ; aucune question reliée.
+## Sources officielles (M4.3)
+Le cahier liste 9 sources (p. 6) sans dire quelle question s'appuie sur laquelle. L'écran « Sources et limites » les présente telles quelles, avec la note du cahier.
 
-| Source | Questions | Identifiants |
-|---|---|---|
-| Sécurité routière • module officiel | 0 | — (aucune question reliée) |
-| Service Public • vitesse au volant | 32 | Q0005, Q0070, Q0107, Q0110, Q0131, Q0133, Q0173, Q0179, Q0215, Q0222, Q0258, Q0289, Q0313, Q0321, Q0334, Q0338, Q0345, Q0357, Q0376, Q0384, Q0391, Q0394, Q0400, Q0405, Q0409, Q0415, Q0422, Q0430, Q0433, Q0437, Q0442, Q0447 |
-| Sécurité routière • circulation inter-files | 15 | Q0010, Q0034, Q0040, Q0068, Q0073, Q0081, Q0092, Q0180, Q0206, Q0249, Q0297, Q0319, Q0329, Q0346, Q0364 |
-| Service Public • contrôle technique M1 | 75 | Q0015, Q0038, Q0039, Q0050, Q0054, Q0075, Q0086, Q0109, Q0139, Q0149, Q0155, Q0159, Q0163, Q0181, Q0198, Q0218, Q0223, Q0233, Q0245, Q0246, Q0265, Q0266, Q0280, Q0298, Q0306, Q0325, Q0326, Q0333, Q0349, Q0360, Q0363, Q0374, Q0383, Q0390, Q0395, Q0401, Q0402, Q0403, Q0410, Q0411, Q0418, Q0420, Q0426, Q0429, Q0431, Q0434, Q0436, Q0439, Q0444, Q0445, Q0446, Q0448, Q0453, Q0454, Q0455, Q0457, Q0459, Q0461, Q0464, Q0465, Q0468, Q0469, Q0471, Q0474, Q0477, Q0478, Q0479, Q0481, Q0484, Q0486, Q0488, Q0489, Q0492, Q0494, Q0497 |
-| Service Public • ceinture et siège auto | 29 | Q0019, Q0044, Q0056, Q0060, Q0072, Q0077, Q0087, Q0101, Q0126, Q0162, Q0165, Q0167, Q0170, Q0202, Q0219, Q0224, Q0243, Q0272, Q0293, Q0315, Q0330, Q0358, Q0375, Q0386, Q0397, Q0408, Q0412, Q0421, Q0425 |
-| Service Public • équipements obligatoires | 3 | Q0017, Q0201, Q0205 |
-| Légifrance • Code de la route, art. R412-12 | 39 | Q0008, Q0057, Q0061, Q0084, Q0123, Q0129, Q0174, Q0236, Q0248, Q0302, Q0311, Q0343, Q0355, Q0362, Q0382, Q0389, Q0392, Q0396, Q0404, Q0413, Q0417, Q0428, Q0432, Q0438, Q0441, Q0449, Q0451, Q0456, Q0460, Q0466, Q0467, Q0473, Q0475, Q0480, Q0483, Q0487, Q0491, Q0495, Q0498 |
-| Légifrance • arrêté du 18 juillet 2019, art. 5 | 0 | — (aucune question reliée) |
-| Croix-Rouge française • arrêt cardiaque | 13 | Q0018, Q0066, Q0108, Q0122, Q0156, Q0197, Q0211, Q0234, Q0254, Q0255, Q0262, Q0276, Q0299 |
-
-Écartées volontairement : Q0071 et Q0161 (la victime respire : pas un arrêt cardiaque), Q0049 (respiration incertaine), Q0088 (posture du passager, pas l'airbag passager), les calculs de distance en 1 seconde (Repères du cahier) et les questions « adapter sa vitesse ». Une modification des règles change ces nombres : `npm run check` le signale, mettre alors ce tableau à jour.
+En M4.3, 206 questions avaient été reliées à l'une de ces sources d'après leur sujet (« liens ciblés »), avec une ligne « Pour en savoir plus » sous l'explication. Cette ligne a été retirée le 2026-12-10 à la demande de l'utilisateur, avec ses règles (`src/lib/questionSources.ts`) et son contrôle (`tools/check-sources.mjs`). La liste des questions reliées reste dans l'historique git (commit précédant le retrait), si elle devait un jour resservir.
 
 ## Images
 - 30 questions portent sur un panneau (« Quelle est la signification de ce panneau ? »…). Leur dessin est découpé du PDF par `tools/crop_signs.swift` à partir de l'emplacement noté dans `pdf` (page, haut, bas).

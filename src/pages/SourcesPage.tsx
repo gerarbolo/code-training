@@ -1,8 +1,8 @@
-// Écran « Sources et limites » (F-024, F-045, M4.3) : l'avertissement (pas une banque
-// officielle), les 9 sources officielles du cahier (p. 6), la façon dont les corrections y
-// renvoient, la note « Sources et limites » du cahier, mot pour mot, et les crédits des images
-// (F-035, M4.5).
-// Ouvert depuis Repères et conseils, l'Accueil et les corrections (choix du 2026-12-10).
+// Écran « Sources et limites » (F-045, M4.3) : l'avertissement (pas une banque officielle),
+// les 9 sources officielles du cahier (p. 6), la note « Sources et limites » du cahier, mot pour
+// mot, et les crédits des images (F-035, M4.5).
+// Ouvert depuis Repères et conseils et l'Accueil (les corrections n'y renvoient plus depuis le
+// 2026-12-10, choix de l'utilisateur).
 
 import { NewTabLink } from '../components/NewTabLink'
 import { getOfficialSources, getSignQuestions, getSourcesNote } from '../lib/content'
@@ -31,7 +31,6 @@ export function SourcesPage() {
           </li>
         ))}
       </ul>
-      <p className={styles.note}>{texts.sources.linksExplanation}</p>
 
       <h2 className={`section-title ${styles.sectionTitle}`}>{texts.sources.noteTitle}</h2>
       <p>{getSourcesNote()}</p>

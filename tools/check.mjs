@@ -9,7 +9,7 @@
 //    conseil) : tools/check-level.mjs ; tableau de bord (courbe, jours de suite, taux par thème, indice « prêt », parcours) :
 //    tools/check-progress.mjs ; date d'examen et rythme conseillé : tools/check-exam-date.mjs ;
 //    lexique des panneaux (familles, recherche, rangement) : tools/check-signs.mjs ;
-//    sources reliées aux corrections : tools/check-sources.mjs ; e-mail de signalement d'erreur :
+//    e-mail de signalement d'erreur :
 //    tools/check-report.mjs ; images (schémas, panneaux, crédits) : tools/check-illustrations.mjs ;
 //    réglages (thème, taille du texte, script de index.html) : tools/check-settings.mjs ;
 //    app installable et hors ligne (fichiers gardés, manifest, icônes) : tools/check-pwa.mjs ;
@@ -52,7 +52,6 @@ import {
   checkSettingsStyles,
   checkThemeColor,
 } from './check-settings.mjs'
-import { checkQuestionSources } from './check-sources.mjs'
 import { checkAttempts, checkBestResults, checkExamTimes } from './check-history.mjs'
 import { checkLevelTest } from './check-level.mjs'
 import {
@@ -260,7 +259,6 @@ try {
     texts: await server.ssrLoadModule('/src/texts.ts'),
     guidedPath: await server.ssrLoadModule('/src/lib/guidedPath.ts'),
     signLexicon: await server.ssrLoadModule('/src/lib/signLexicon.ts'),
-    questionSources: await server.ssrLoadModule('/src/lib/questionSources.ts'),
     errorReport: await server.ssrLoadModule('/src/lib/errorReport.ts'),
     illustrations: await server.ssrLoadModule('/src/lib/illustrations.ts'),
     appearance: await server.ssrLoadModule('/src/lib/appearance.ts'),
@@ -303,7 +301,6 @@ try {
   checkSignEntries(app, check, join(ROOT, 'public'))
   checkSignSearch(app, check)
   checkSignGroups(app, check)
-  checkQuestionSources(app, check)
   checkErrorReport(app, check)
   checkIllustrations(app, check, join(ROOT, 'public'))
   checkSettingsParsing(app, check)

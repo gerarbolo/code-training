@@ -176,23 +176,18 @@ export const texts = {
     listTitle: 'Références réglementaires et pédagogiques',
     // Ex. « Service Public • vitesse au volant », comme dans le cahier
     sourceName: (organisme: string, titre: string) => `${organisme} • ${titre}`,
-    linksExplanation:
-      'Dans les corrections, une question est reliée à l’une de ces sources quand elle porte clairement sur son sujet. Les autres renvoient à cet écran.',
     noteTitle: 'Limites',
     // Lu par les lecteurs d'écran après un lien qui s'ouvre à côté de l'app
     newTab: '(s’ouvre dans un nouvel onglet)',
     // Accès : écran Repères et conseils, ligne en bas de l'Accueil
     open: 'Sources et limites',
     homeDisclaimer: 'Cette app n’est pas une banque officielle et les règles peuvent évoluer.',
-    // Sous l'explication d'une correction
     // Crédits des images (F-035, M4.5), en bas de l'écran ; tenus à jour avec Docs/CREDITS.md
     creditsTitle: 'Crédits des images',
     creditSigns: (count: number) =>
       `Panneaux (${count} dessins)\u00a0: issus du cahier Code Training.`,
     creditSchemas: (count: number) =>
       `Schémas des questions de situation (${count})\u00a0: dessinés pour l’app Code Training.`,
-    learnMore: 'Pour en savoir plus\u00a0:',
-    allSources: 'les sources officielles et les limites de l’app',
   },
 
   // Texte alternatif des schémas (F-034, M4.5) : décrit la scène sans donner la réponse

@@ -333,6 +333,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Choix de l'utilisateur** (2026-12-10) : liens ciblés + écran Sources ; avertissement sur l'écran Sources et une ligne sur l'Accueil ; écran ouvert depuis Repères et conseils.
 - **Points non vérifiés** : l'article 5 de l'arrêté du 18 juillet 2019 (Légifrance refuse la lecture automatique) : listé sur l'écran comme dans le cahier, mais relié à aucune question.
 - **Critère de fin** : les questions concernées affichent un lien vers leur source.
+- **Retrait (2026-12-10, à la demande de l'utilisateur)** : la ligne « Pour en savoir plus » a été enlevée des corrections et de « À retenir », avec `lib/questionSources.ts`, `SourceLink` et `tools/check-sources.mjs` (F-024 ❌). L'écran « Sources et limites » reste, ouvert depuis l'Accueil et Repères et conseils.
 - **Vérifié** : `npm run check` (une règle élargie, une adresse mal recopiée ou un sous-titre changé sont détectés) ; dans le navigateur, en clair à 390 px et en sombre à 320 px : écran Sources (9 liens, nouvel onglet annoncé aux lecteurs d'écran), accès depuis Repères et l'Accueil, correction de la Série 01 (40 liens, dont 11 vers une source précise), « À retenir » d'une séance, liens de 44 px au moins, aucun texte sous 16 px, pas de débordement. Non essayé : un vrai téléphone, VoiceOver, l'ouverture réelle des sites (l'essai vérifie les adresses).
 - **Terminée le** : 2026-12-10
 
