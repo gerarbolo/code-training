@@ -1,0 +1,12 @@
+/* Schéma au format 16/10, sur toute la largeur jusqu'à 320 px, coins arrondis comme les cartes.
+   Ses couleurs sont fixes (route, voyant) : il se lit de la même façon en mode clair et sombre. */
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  border-radius: var(--radius-l);
+}

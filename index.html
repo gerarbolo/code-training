@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Examens blancs du code de la route, corrigés et expliqués." />
+    <title>Code Training</title>
+    <!-- Icônes (M5.2) : onglet du navigateur, puis écran d'accueil de l'iPhone, qui ne lit pas
+         celles du manifest -->
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // Réglages Thème et Taille du texte (F-039, F-040) appliqués AVANT le premier affichage,
+      // pour éviter un éclair de fond clair en mode sombre. Mêmes clés et valeurs que
+      // src/lib/appearance.ts, qui reprend la main au démarrage de l'app.
+      ;(function () {
+        var theme = null
+        var textSize = null
+        try {
+          theme = localStorage.getItem('code-training.theme')
+          textSize = localStorage.getItem('code-training.text-size')
+        } catch (error) {
+          // Stockage refusé : on garde le thème automatique et la taille normale
+        }
+        var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        var isDark = theme === 'dark' || (theme !== 'light' && systemPrefersDark)
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+        document.documentElement.dataset.textSize = textSize || 'normal'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

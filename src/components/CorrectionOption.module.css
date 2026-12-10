@@ -1,0 +1,58 @@
+/* États d'une réponse corrigée (prototype, Correction.html) :
+   juste cochée = fond vert pâle ; fausse cochée = fond rouge pâle ;
+   oubliée = contour vert en pointillés ; neutre = contour clair, texte atténué. */
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch-target);
+  padding: var(--space-s) 12px;
+  border: 2px solid var(--color-track);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.letter {
+  flex: none;
+  font-family: var(--font-display);
+}
+
+.text {
+  flex: 1;
+}
+
+.icon {
+  flex: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.checkedCorrect {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.checkedCorrect .icon,
+.missed .icon {
+  color: var(--color-success);
+}
+
+.checkedWrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.checkedWrong .icon {
+  color: var(--color-danger);
+}
+
+.missed {
+  border-color: var(--color-success);
+  border-style: dashed;
+}
+
+.neutral {
+  color: var(--color-text-muted);
+}

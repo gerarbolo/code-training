@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0204 : carrefour à sens giratoire vu de dessus ; ma voiture (bleu nuit) arrive par la branche du bas,
+       devant un panneau « cédez le passage » et sa ligne ; deux voitures (grises) circulent sur l'anneau,
+       dans le sens inverse des aiguilles d'une montre (sens de circulation en France) -->
+  <rect width="320" height="200" fill="#e3dacb"/>
+  <rect x="136" y="0" width="48" height="200" fill="#5b5e6b"/>
+  <rect x="0" y="66" width="320" height="48" fill="#5b5e6b"/>
+  <circle cx="160" cy="90" r="60" fill="#5b5e6b"/>
+  <circle cx="160" cy="90" r="27" fill="#b9cf9a" stroke="#ffffff" stroke-width="3"/>
+  <line x1="162" y1="152" x2="184" y2="152" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 5"/>
+  <g transform="translate(173 175)">
+    <rect x="-10" y="-17" width="20" height="34" rx="6" fill="#2a3d58" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-7" y="-14" width="14" height="8" rx="3" fill="#b8e0f3"/>
+  </g>
+  <rect x="198" y="148" width="4" height="28" fill="#33343f"/>
+  <path d="M186 148 h28 l-14 22 z" fill="#ffffff" stroke="#b3403a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Voitures sur l'anneau : l'avant (pare-brise) suit le sens giratoire -->
+  <g transform="translate(120 106) rotate(158)">
+    <rect x="-10" y="-17" width="20" height="34" rx="6" fill="#c9ccd4" stroke="#33343f" stroke-width="2"/>
+    <rect x="-7" y="-14" width="14" height="8" rx="3" fill="#7789a5"/>
+  </g>
+  <g transform="translate(200 74) rotate(-22)">
+    <rect x="-10" y="-17" width="20" height="34" rx="6" fill="#c9ccd4" stroke="#33343f" stroke-width="2"/>
+    <rect x="-7" y="-14" width="14" height="8" rx="3" fill="#7789a5"/>
+  </g>
+</svg>

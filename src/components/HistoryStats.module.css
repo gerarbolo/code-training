@@ -1,0 +1,48 @@
+/* Tuiles blanches en damier (2 × 2), chiffre dans un rond à gauche (prototype, Examens.html). */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+/* Rond à gauche, libellé à droite : on inverse l'ordre visuel de <dt>/<dd> */
+.stat {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.label {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.value {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+}
+
+/* Rond blanc cerclé de rouge, comme le numéro de question */
+.ring {
+  border: 6px solid var(--signal-red);
+  background: var(--color-sign-surface);
+  color: var(--brand-charcoal);
+}
+
+.disc {
+  background: var(--color-panel);
+  color: var(--color-panel-text);
+}

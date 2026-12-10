@@ -1,0 +1,26 @@
+[
+  {
+    "titre": "Distances",
+    "texte": "Vitesse en km/h ÷ 3,6 = distance en mètres parcourue en une seconde. Pour deux secondes, multiplier par deux. À 90 km/h : 25 m en 1 s, 50 m en 2 s."
+  },
+  {
+    "titre": "Vitesse et visibilité",
+    "texte": "Pluie : autoroute normalement à 130 → 110 km/h ; chaussées séparées normalement à 110 → 100 km/h. Visibilité inférieure à 50 m : plafond de 50 km/h ou moins si une limite inférieure s’applique."
+  },
+  {
+    "titre": "Inter-files",
+    "texte": "Sur les routes et dans les situations autorisées : entre les deux files les plus à gauche ; plafond de 50 km/h, ramené à 30 km/h si une file est arrêtée."
+  },
+  {
+    "titre": "Contrôle technique",
+    "texte": "Voiture particulière classique : premier contrôle dans les six mois précédant les quatre ans ; résultat favorable normalement valable deux ans."
+  },
+  {
+    "titre": "Pneus et enfants",
+    "texte": "Rainures principales : minimum 1,6 mm. Siège bébé dos à la route à l’avant : airbag frontal passager désactivé."
+  },
+  {
+    "titre": "Secours",
+    "texte": "Protéger sans se mettre en danger, alerter (15, 18 ou 112), suivre les consignes. Victime adulte inconsciente qui ne respire pas normalement : commencer la réanimation et utiliser le défibrillateur dès que possible."
+  }
+]

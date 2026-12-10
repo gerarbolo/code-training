@@ -1,0 +1,60 @@
+/* Courbe des scores : chiffres de l'axe à gauche (texte HTML, 16 px), dessin à droite.
+   Marques d'après le guide des graphiques : ligne de 2 px, points ≥ 8 px avec un liseré
+   de la couleur du fond, filets fins et discrets. */
+
+.plot {
+  position: relative;
+  display: flex;
+}
+
+.axis {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+}
+
+.tick {
+  position: absolute;
+  right: var(--space-s);
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.svg {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+  touch-action: pan-y; /* glisser de côté parcourt les examens, la page défile toujours */
+}
+
+.grid {
+  stroke: var(--color-track);
+  stroke-width: 1;
+}
+
+/* Seuil de 35 : plus marqué que les filets, expliqué sous la courbe */
+.passMark {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+}
+
+/* Trait vertical de l'examen choisi : clair et large, pour ne pas se confondre avec le seuil */
+.crosshair {
+  stroke: var(--color-track);
+  stroke-width: 2;
+}
+
+.line {
+  stroke: var(--color-progress);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.point {
+  fill: var(--color-progress);
+  stroke: var(--color-surface); /* liseré : le point reste net sur la ligne */
+  stroke-width: 2;
+}

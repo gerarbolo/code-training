@@ -1,0 +1,30 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track {
+  flex: 1;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-progress);
+}
+
+/* Plaque jaune du chrono */
+.timer {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  background: var(--signal-yellow);
+  color: var(--brand-charcoal);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums; /* les chiffres ne bougent pas en changeant */
+}

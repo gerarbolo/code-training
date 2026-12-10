@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0328 : route à double sens vue de dessus ; ligne mixte au centre, ligne continue du côté de ma voie (en bas) ;
+       ma voiture (bleu nuit) suit une autre voiture (grise) -->
+  <rect width="320" height="200" fill="#e3dacb"/>
+  <rect x="0" y="36" width="320" height="128" fill="#5b5e6b"/>
+  <line x1="0" y1="96" x2="320" y2="96" stroke="#ffffff" stroke-width="4" stroke-dasharray="22 14"/>
+  <line x1="0" y1="104" x2="320" y2="104" stroke="#ffffff" stroke-width="4"/>
+  <g transform="translate(70 134)">
+    <rect x="-26" y="-14" width="52" height="28" rx="8" fill="#2a3d58" stroke="#ffffff" stroke-width="2"/>
+    <rect x="6" y="-10" width="10" height="20" rx="3" fill="#b8e0f3"/>
+  </g>
+  <g transform="translate(180 134)">
+    <rect x="-26" y="-14" width="52" height="28" rx="8" fill="#c9ccd4" stroke="#33343f" stroke-width="2"/>
+    <rect x="6" y="-10" width="10" height="20" rx="3" fill="#7789a5"/>
+  </g>
+</svg>

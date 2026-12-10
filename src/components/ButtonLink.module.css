@@ -1,0 +1,27 @@
+/* Bouton-lien, d'après le prototype : grand (52 px), arrondi, sans ombre. */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--radius-m);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Vert « feu vert », avec liseré blanc comme un panneau */
+.go {
+  background: var(--color-go);
+  color: var(--color-go-text);
+  border: 3px solid var(--color-surface);
+}
+
+.secondary {
+  border: var(--border);
+  background: transparent;
+  color: var(--color-text);
+}

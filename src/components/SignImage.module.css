@@ -1,0 +1,16 @@
+.frame {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-m);
+  border: var(--border);
+  border-radius: var(--radius-l);
+  background: var(--color-sign-surface);
+}
+
+/* Les PNG font environ 180 px : on les affiche à 140 px de haut maximum, nets sur mobile */
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 140px;
+  object-fit: contain;
+}

@@ -1,0 +1,30 @@
+/* Détail par thème du test de niveau : titre en capitales sur filet épais (comme l'historique),
+   puis une ligne par thème, numéro, nom et score à droite. */
+
+.title {
+  margin: var(--space-s) 0 0;
+  padding-bottom: var(--space-xs);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-track);
+}
+
+.name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.score {
+  font-family: var(--font-display);
+}

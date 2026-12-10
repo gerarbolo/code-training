@@ -1,0 +1,58 @@
+/* Réponse : carte blanche à contour épais. Cochée : « effet panneau » bleu nuit
+   avec liseré intérieur blanc (prototype, direction 6). */
+
+.option {
+  position: relative; /* pour la case cachée */
+  display: block;
+  padding: 3px;
+  border: 2px solid var(--color-rule);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: 42px; /* + contours et marges = 52 px au total */
+  padding: var(--space-xs) var(--space-s);
+  border: 2px solid transparent;
+  border-radius: var(--radius-s);
+}
+
+.letter {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.text {
+  flex: 1;
+  font-size: 1.0625rem; /* 17 px */
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tick {
+  flex: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.checked {
+  border-color: var(--color-panel);
+  background: var(--color-panel);
+  color: var(--color-panel-text);
+}
+
+.checked .inner {
+  border-color: var(--color-panel-text);
+}
+
+/* Contour clavier : la vraie case est cachée, on entoure donc la carte entière */
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0004 : voyant rouge de température du liquide de refroidissement (thermomètre dans les vagues), sur un tableau de bord -->
+  <rect x="0" y="0" width="320" height="200" rx="18" fill="#33343f"/>
+  <circle cx="160" cy="100" r="74" fill="#3e404c"/>
+  <g fill="none" stroke="#ff5a4f" stroke-width="8" stroke-linecap="round">
+    <line x1="160" y1="44" x2="160" y2="104"/>
+    <line x1="160" y1="56" x2="180" y2="56"/>
+    <line x1="160" y1="72" x2="176" y2="72"/>
+    <line x1="160" y1="88" x2="180" y2="88"/>
+    <path d="M114 134 q11 -10 22 0 t22 0 t22 0 t22 0"/>
+    <path d="M114 152 q11 -10 22 0 t22 0 t22 0 t22 0"/>
+  </g>
+  <circle cx="160" cy="112" r="13" fill="#ff5a4f"/>
+</svg>

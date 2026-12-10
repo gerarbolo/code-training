@@ -1,0 +1,42 @@
+.track {
+  position: relative;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+}
+
+/* Couleur de la barre selon le verdict (mêmes couleurs que le bandeau de message) */
+.green {
+  background: var(--color-go);
+}
+
+.orange {
+  background: var(--signal-yellow);
+}
+
+.red {
+  background: var(--signal-red);
+}
+
+/* Trait vertical au seuil de réussite */
+.marker {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-text);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-weight: 700;
+}

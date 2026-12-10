@@ -1,0 +1,7 @@
+/* Lien « Abandonner » de la carte ; le panneau lui-même est dans InfoPanel. */
+
+/* Abandonner : bouton-lien (classe commune .text-button), centré, blanc sur le panneau bleu */
+.abandon {
+  align-self: center;
+  color: var(--color-panel-text);
+}

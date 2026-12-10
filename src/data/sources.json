@@ -1,0 +1,50 @@
+{
+  "sources": [
+    {
+      "organisme": "Sécurité routière",
+      "titre": "module officiel",
+      "url": "https://modules.securite-routiere.gouv.fr/quizz/code/"
+    },
+    {
+      "organisme": "Service Public",
+      "titre": "vitesse au volant",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19460"
+    },
+    {
+      "organisme": "Sécurité routière",
+      "titre": "circulation inter-files",
+      "url": "https://www.securite-routiere.gouv.fr/actualites/la-securite-routiere-sensibilise-les-motards-au-sujet-des-regles-de-la-circulation-en"
+    },
+    {
+      "organisme": "Service Public",
+      "titre": "contrôle technique M1",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2878"
+    },
+    {
+      "organisme": "Service Public",
+      "titre": "ceinture et siège auto",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F628"
+    },
+    {
+      "organisme": "Service Public",
+      "titre": "équipements obligatoires",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19459"
+    },
+    {
+      "organisme": "Légifrance",
+      "titre": "Code de la route, art. R412-12",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051682619"
+    },
+    {
+      "organisme": "Légifrance",
+      "titre": "arrêté du 18 juillet 2019, art. 5",
+      "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038987859"
+    },
+    {
+      "organisme": "Croix-Rouge française",
+      "titre": "arrêt cardiaque",
+      "url": "https://www.croix-rouge.fr/les-gestes-de-premiers-secours/arret-cardiaque"
+    }
+  ],
+  "note": "Principales règles sensibles vérifiées le 8 décembre 2026. Les autres questions sont adaptées de la banque pédagogique précédente et enrichies de nouvelles situations. Les 10 thèmes sont répartis à raison de quatre questions par série, un choix pédagogique qui ne prétend pas reproduire la répartition officielle. Les règles peuvent évoluer : se reporter aux sources officielles."
+}

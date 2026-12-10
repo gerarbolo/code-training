@@ -1,0 +1,64 @@
+/* Carte de correction d'une question, d'après Correction.html du prototype. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: 14px;
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme {
+  flex: 1;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.correct,
+.wrong {
+  margin: 0;
+  font-weight: 800;
+}
+
+.correct {
+  color: var(--color-success);
+}
+
+.wrong {
+  color: var(--color-danger);
+}
+
+/* Énoncé : titre de la carte, mais dans la police du texte (pas en Archivo Black) */
+.statement {
+  margin: 2px 0 4px;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.noAnswer {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Encadré « Pourquoi ? » sur fond sable */
+.why {
+  margin: var(--space-xs) 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: var(--color-background);
+  line-height: 1.45;
+}

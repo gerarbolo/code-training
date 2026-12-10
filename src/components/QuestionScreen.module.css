@@ -1,0 +1,38 @@
+/* Écran question, d'après Question.html du prototype. Aucune animation pendant la lecture.
+   Partagé avec TrainingQuestionScreen : même mise en page à l'examen et à l'entraînement. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100dvh;
+  padding: var(--space-m) 0 var(--space-l);
+}
+
+.statement {
+  margin: 0;
+  font-size: 1.25rem; /* 20 px : la question avant tout */
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Boutons en bas de l'écran, à portée du pouce */
+.footer {
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+/* Précédente / Suivante côte à côte quand ils tiennent, l'un sous l'autre sinon (texte agrandi
+   sur petit écran) : jamais coupés au bord de l'écran (M5.1, KNOWLEDGES K-013). */
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+/* Marge intérieure réduite : « SUIVANTE » en capitales tient sur une moitié d'écran de 320 px.
+   « > button » l'emporte sur la marge du composant Button. */
+.navigation > button {
+  flex: 1 1 0;
+  padding-inline: var(--space-m);
+}

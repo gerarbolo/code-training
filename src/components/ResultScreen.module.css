@@ -1,0 +1,97 @@
+/* Écran résultat, d'après Resultat.html du prototype. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-height: 100dvh;
+  padding: var(--space-m) 0 var(--space-l);
+}
+
+.verdict {
+  margin: var(--space-xs) 0 0;
+}
+
+.score {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.points {
+  font-size: 6rem;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.outOf {
+  font-size: 2.25rem;
+  color: var(--color-text-muted);
+}
+
+/* Bandeau de message, en « panneau » à liseré blanc ; couleur selon le verdict */
+.message {
+  padding: 4px;
+  /* extérieur = intérieur + marge : les deux courbes restent parallèles */
+  border-radius: calc(var(--radius-panel) + 4px);
+}
+
+.messageInner {
+  margin: 0;
+  padding: 12px 14px;
+  border: 3px solid var(--color-sign-surface);
+  border-radius: var(--radius-panel);
+  font-weight: 800;
+}
+
+.green {
+  background: var(--color-go);
+  color: var(--color-go-text);
+}
+
+.orange {
+  background: var(--signal-yellow);
+  color: var(--brand-charcoal);
+}
+
+.red {
+  background: var(--signal-red);
+  color: var(--color-on-signal);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* « Relire les Repères essentiels » : bouton-lien centré sous les boutons */
+.guideLink {
+  align-self: center;
+  color: var(--color-text);
+}
+
+/* Conseil de la série : plaque jaune d'information, texte anthracite (aussi en mode sombre,
+   comme le chrono : contraste 7,5:1 sur le jaune) */
+.advice {
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  background: var(--signal-yellow);
+  color: var(--brand-charcoal);
+}
+
+.adviceTitle {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16 px, minimum du projet (13 px dans le prototype) */
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.adviceText {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}

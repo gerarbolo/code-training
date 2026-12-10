@@ -1,0 +1,77 @@
+/* Carte blanche sous les tuiles de l'historique : grand pourcentage, barre bleu nuit,
+   ronds des séries réussies (mêmes couleurs que les tuiles et la courbe). */
+
+.card {
+  margin: var(--space-m) 0 0;
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+}
+
+.card p {
+  margin: var(--space-s) 0 0;
+}
+
+.card .percentLine {
+  margin: 0;
+  font-weight: 700;
+}
+
+.percent {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.track {
+  height: 14px;
+  margin-top: var(--space-s);
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-progress);
+}
+
+.card .seriesLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-m);
+  font-weight: 700;
+}
+
+.dots {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+/* Rond vide cerclé, rond plein bleu nuit (forme différente en plus de la couleur) */
+.dot,
+.dotFilled {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--color-progress);
+  border-radius: var(--radius-pill);
+}
+
+.dotFilled {
+  background: var(--color-progress);
+}
+
+.card .listTitle {
+  margin-top: var(--space-s);
+}
+
+.list {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-l);
+}
+
+.card .verdict {
+  margin-top: var(--space-m);
+}

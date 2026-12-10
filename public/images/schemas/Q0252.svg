@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0252 : route à double sens vue de dessus, ligne continue au centre ; ma voiture (bleu nuit) suit un cycliste
+       sur le bord droit de ma voie (en bas) -->
+  <rect width="320" height="200" fill="#e3dacb"/>
+  <rect x="0" y="36" width="320" height="128" fill="#5b5e6b"/>
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#ffffff" stroke-width="4"/>
+  <g transform="translate(90 128)">
+    <rect x="-26" y="-14" width="52" height="28" rx="8" fill="#2a3d58" stroke="#ffffff" stroke-width="2"/>
+    <rect x="6" y="-10" width="10" height="20" rx="3" fill="#b8e0f3"/>
+  </g>
+  <g transform="translate(200 146)">
+    <line x1="-18" y1="0" x2="18" y2="0" stroke="#33343f" stroke-width="4" stroke-linecap="round"/>
+    <line x1="10" y1="-7" x2="10" y2="7" stroke="#33343f" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-2" cy="0" rx="8" ry="10" fill="#f0c36b" stroke="#33343f" stroke-width="2"/>
+    <circle cx="4" cy="0" r="5" fill="#c9ccd4" stroke="#33343f" stroke-width="2"/>
+  </g>
+</svg>

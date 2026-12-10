@@ -1,0 +1,26 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+/* Pastilles de filtre : pleine quand active, en contour sinon */
+.filter {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-m);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter[aria-pressed='true'] {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-action-text);
+  font-weight: 800;
+}

@@ -1,0 +1,11 @@
+/* Liste des 4 réponses d'une question, à cocher ou corrigées (même espacement, pour que
+   rien ne bouge au moment de « Vérifier » à l'entraînement). */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}

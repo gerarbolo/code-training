@@ -1,0 +1,27 @@
+.summary {
+  color: var(--color-text-muted);
+}
+
+/* Boutons empilés sur mobile, côte à côte quand la place le permet */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.actions > * {
+  flex: 1 1 14rem;
+}
+
+/* Avertissement en bas de l'Accueil (F-045) : discret, en gris, avec un lien vers l'écran */
+.disclaimer {
+  margin: var(--space-l) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Bouton-lien (classe commune .text-button) dans la phrase, couleur du texte principal */
+.disclaimerLink {
+  padding: 0;
+  color: var(--color-text);
+}

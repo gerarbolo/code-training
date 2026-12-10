@@ -1,0 +1,15 @@
+/* Section « Votre parcours » de l'Accueil : titre sur filet, deux phrases, carte, route. */
+
+.path {
+  margin-top: var(--space-l);
+}
+
+.summary {
+  margin: var(--space-s) 0 0;
+  font-weight: 700;
+}
+
+.rule {
+  margin: var(--space-xs) 0 var(--space-m);
+  color: var(--color-text-muted);
+}

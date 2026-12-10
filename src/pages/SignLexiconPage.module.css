@@ -1,0 +1,50 @@
+/* Lexique : lien de retour, recherche (champ comme le formulaire de date), familles sur filet. */
+
+/* Bouton-lien (classe commune .text-button) collé à gauche */
+.back {
+  margin-left: calc(-1 * var(--space-m));
+  color: var(--color-text);
+}
+
+.note {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-muted);
+}
+
+.label {
+  display: block;
+  margin-top: var(--space-l);
+  font-weight: 800;
+}
+
+/* Champ de 50 px de haut, bord anthracite épais, comme le formulaire de date d'examen */
+.input {
+  width: 100%;
+  min-height: 50px;
+  margin-top: var(--space-s);
+  padding: 0 14px;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.count {
+  margin: var(--space-s) 0 0;
+  font-weight: 800;
+}
+
+.familyTitle {
+  margin: var(--space-l) 0 0;
+  padding-bottom: var(--space-s);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,26 @@
+/* Pastille d'état : fond pâle, texte et icône foncés (prototype, Examens.html). */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 1rem; /* 16 px minimum (CLAUDE.md, section 5) */
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.neutral {
+  background: var(--color-track);
+  color: var(--color-text);
+}

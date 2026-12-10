@@ -1,0 +1,211 @@
+/*
+  Styles globaux de l'app : variables de style (couleurs, polices, formes) et règles de base.
+  Source : prototype Claude Design, direction n° 6 (Ressources/Code Training Prototype,
+  détail dans Docs/DESIGN.md). Les composants n'utilisent QUE ces variables :
+  pour changer une couleur, on la change ici.
+*/
+
+/* Polices intégrées à l'app (pas de Google Fonts) : fonctionnent hors ligne, aucun appel externe */
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo/800.css';
+@import '@fontsource/archivo-black/400.css';
+
+:root {
+  /* Contrôles du navigateur (calendrier, croix « effacer », barres de défilement) en clair */
+  color-scheme: light;
+
+  /* --- Palette de la marque (valeurs fixes) --- */
+  --brand-charcoal: #33343f; /* anthracite : encre, boutons principaux */
+  --brand-navy: #2a3d58; /* bleu nuit : panneaux, sélection */
+  --brand-sky: #b8e0f3; /* ciel */
+  --brand-sand: #f1e5d1; /* sable : fond des écrans */
+  --brand-cream: #fbf7f0; /* crème : fond pendant l'examen */
+  --brand-slate: #7789a5; /* ardoise : DÉCOR UNIQUEMENT (contraste texte 2,9:1, insuffisant) */
+
+  /* --- Signaux : toujours accompagnés d'une icône ✓ / ✕, jamais la couleur seule --- */
+  --signal-green: #29724f; /* réussite, action « go » (légèrement plus foncé que le prototype #2e7d57 : contraste AA) */
+  --signal-green-soft: #ddf1e6;
+  --signal-red: #b3403a; /* erreur, ronds « limitation de vitesse » */
+  --signal-red-soft: #f8e1de;
+  --signal-yellow: #f0c36b; /* chrono, plaques d'information */
+  --color-on-signal: #ffffff; /* texte posé sur le vert ou le rouge */
+
+  /* --- Rôles (mode clair) : c'est ce qu'utilisent les composants --- */
+  --color-background: var(--brand-sand); /* fond des écrans */
+  --color-background-exam: var(--brand-cream); /* fond pendant une question */
+  --color-surface: #ffffff; /* cartes, réponses */
+  --color-sign-surface: #ffffff; /* fond des panneaux : reste blanc en mode sombre, comme un vrai panneau */
+  --color-text: var(--brand-charcoal);
+  --color-text-muted: #5b6478; /* texte secondaire : 4,8:1 sur sable */
+  --color-rule: var(--brand-charcoal); /* filets épais (en-tête, onglets) */
+  --color-track: #e3dacb; /* fond des barres de progression */
+  --color-road: var(--brand-charcoal); /* route du parcours (décor) */
+  --color-progress: var(--brand-navy); /* partie remplie de la barre d'avancement */
+  --color-focus: var(--brand-navy); /* contour montré quand on navigue au clavier */
+  --color-panel: var(--brand-navy); /* panneau bleu : étapes, sélection, blocs importants */
+  --color-panel-text: #ffffff;
+  --color-action: var(--brand-charcoal); /* bouton principal (« VÉRIFIER ») */
+  --color-action-text: var(--brand-sand);
+  --color-go: var(--signal-green); /* bouton « go » (« C'est parti », « Commencer ») */
+  --color-go-text: #ffffff;
+  --color-success: var(--signal-green); /* contours et icônes « juste » dans la correction */
+  --color-success-soft: var(--signal-green-soft);
+  --color-danger: var(--signal-red); /* contours et icônes « faux » dans la correction */
+  --color-danger-soft: var(--signal-red-soft);
+  --color-link: var(--brand-charcoal);
+
+  /* --- Typographie --- */
+  --font-display: 'Archivo Black', 'Archivo', system-ui, sans-serif; /* titres et chiffres */
+  --font-body: 'Archivo', system-ui, sans-serif; /* tout le reste (400 à 800) */
+  --font-size-base: 1rem; /* 16 px minimum (Docs/DESIGN.md) */
+  --line-height: 1.5;
+
+  /* --- Espacements (grille de 4 px) --- */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 40px;
+
+  /* --- Formes : arrondis de 14 à 22 px, contours de 2 px, AUCUNE ombre --- */
+  --radius-s: 12px; /* badges, plaques */
+  --radius-m: 16px; /* réponses, boutons */
+  --radius-panel: 14px; /* cadre intérieur des éléments à liseré blanc « panneau » */
+  --radius-l: 20px; /* cartes */
+  --radius-pill: 999px; /* barres de progression */
+  --border: 2px solid var(--color-rule);
+
+  --touch-target: 44px; /* taille minimale d'une zone à toucher */
+  --content-width: 30rem; /* largeur maximale du contenu (480 px) : l'app reste « téléphone » sur ordinateur */
+}
+
+/* Mode sombre (F-039) : choisi dans les Réglages, ou « automatique » avec le téléphone ou
+   l'ordinateur en mode sombre. L'attribut data-theme est posé sur <html> par le script de
+   index.html, puis par src/lib/appearance.ts. Rôles repris du design system du prototype
+   (design-system/tokens.css). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #1e1f27;
+  --color-background-exam: #1e1f27;
+  --color-surface: #2b2c36;
+  --color-text: var(--brand-sand);
+  --color-text-muted: #a9b6ca;
+  --color-rule: var(--brand-sand);
+  --color-track: #41434f;
+  --color-road: #41434f; /* l'anthracite ne se verrait pas sur le fond sombre */
+  --color-progress: var(--brand-sky); /* le bleu nuit ne se verrait pas sur fond sombre */
+  --color-focus: var(--brand-sky);
+  --color-action: var(--brand-sand);
+  --color-action-text: var(--brand-charcoal);
+  --color-link: var(--brand-sand);
+  --color-success: #6fd3a0; /* plus clair : lisible sur fond sombre */
+  --color-success-soft: #1f3a2e;
+  --color-danger: #f2948c;
+  --color-danger-soft: #45262a;
+}
+
+/* Taille du texte (F-040) : toutes les tailles de police sont en rem, elles suivent donc la
+   taille de base de la page (16 px, puis 115 % et 130 %). */
+:root[data-text-size='large'] {
+  font-size: 115%;
+}
+
+:root[data-text-size='xlarge'] {
+  font-size: 130%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+
+/* Titres très gras, en Archivo Black (style éditorial du prototype) */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Archivo Black n'existe qu'en une graisse, déjà très grasse */
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 var(--space-m);
+}
+
+h1 {
+  font-size: 2.25rem; /* 36 px */
+}
+
+a {
+  color: var(--color-link);
+}
+
+/* Contour bien visible quand on navigue au clavier (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Titres qui reçoivent le focus par le code (tabindex="-1"), pour que le lecteur
+   d'écran annonce le nouvel écran : pas de contour, l'utilisateur n'a rien sélectionné */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Respecte le réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Texte caché à l'écran mais lu par les lecteurs d'écran
+   (ex. « bonne réponse oubliée » à côté d'une icône) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Petit titre de section en capitales sur filet épais (historique, détail du test de niveau),
+   d'après le prototype ; chaque écran règle ses marges. */
+/* Bouton ou lien qui a l'air d'un lien souligné (« Abandonner », « Quitter la séance »,
+   « Modifier », « Relire les Repères essentiels ») : action secondaire, moins visible qu'un vrai
+   bouton ; zone à toucher de 44 px. Chaque composant ajoute sa couleur et sa place. */
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-m);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.section-title {
+  border-bottom: var(--border);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16 px, minimum du projet (13 px dans le prototype) */
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0217 : voyant rouge de pression d'huile (burette d'huile avec une goutte), sur un tableau de bord -->
+  <rect x="0" y="0" width="320" height="200" rx="18" fill="#33343f"/>
+  <circle cx="160" cy="100" r="74" fill="#3e404c"/>
+  <g fill="none" stroke="#ff5a4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 92 h22 l10 -10 h30 l10 10 l38 -12 l-30 36 h-80 z"/>
+    <path d="M104 92 l-14 -8 v14 l14 4"/>
+    <line x1="140" y1="82" x2="140" y2="72"/>
+    <line x1="132" y1="72" x2="148" y2="72"/>
+  </g>
+  <path d="M218 96 q-7 12 0 16 q7 -4 0 -16 z" fill="#ff5a4f" stroke="#ff5a4f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

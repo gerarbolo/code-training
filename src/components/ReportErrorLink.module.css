@@ -1,0 +1,8 @@
+/* Bouton-lien (classe commune .text-button), couleur du texte autour, aligné à gauche sous le
+   lien de source (align-self : la carte de correction range ses éléments en colonne). */
+
+.link {
+  align-self: flex-start;
+  margin-left: calc(-1 * var(--space-m));
+  color: inherit;
+}

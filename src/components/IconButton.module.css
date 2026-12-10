@@ -1,0 +1,13 @@
+/* Zone à toucher de 44 px, sans fond ni bordure : seule l'icône se voit. */
+.button {
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-left: -10px; /* aligne l'icône sur la marge ; la zone à toucher reste de 44 px */
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0176 : voyant rouge de freinage (point d'exclamation dans un cercle, entre deux arcs), sur un tableau de bord -->
+  <rect x="0" y="0" width="320" height="200" rx="18" fill="#33343f"/>
+  <circle cx="160" cy="100" r="74" fill="#3e404c"/>
+  <g fill="none" stroke="#ff5a4f" stroke-width="8" stroke-linecap="round">
+    <circle cx="160" cy="100" r="36"/>
+    <path d="M110 62 a56 56 0 0 0 0 76"/>
+    <path d="M210 62 a56 56 0 0 1 0 76"/>
+    <line x1="160" y1="80" x2="160" y2="104"/>
+  </g>
+  <circle cx="160" cy="119" r="5" fill="#ff5a4f"/>
+</svg>

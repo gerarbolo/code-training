@@ -1,0 +1,60 @@
+/* Plaque jaune d'information (prototype, Profil.html) : texte anthracite aussi en mode
+   sombre, comme le chrono et le conseil de série (contraste 7,5:1 sur le jaune). */
+
+.plate {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: var(--space-l);
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: var(--signal-yellow);
+  color: var(--brand-charcoal);
+}
+
+.sign {
+  flex: none;
+  margin-top: 2px;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.countdown {
+  margin: 0;
+  font-weight: 700;
+}
+
+.plan,
+.note {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.note {
+  font-style: italic;
+}
+
+/* « Modifier », « Relire les Repères essentiels » : boutons-liens (classe commune
+   .text-button) anthracite, alignés sur le texte */
+.action {
+  padding: 0;
+  color: var(--brand-charcoal);
+}
+
+/* Contour de focus anthracite : le contour habituel (ciel en mode sombre) se verrait mal sur le jaune */
+.action:focus-visible {
+  outline-color: var(--brand-charcoal);
+}

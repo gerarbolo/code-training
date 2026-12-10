@@ -1,0 +1,12 @@
+/* Lien souligné, couleur du texte autour. En bloc dans la ligne (inline-block) : un nom long
+   passe à la ligne avec sa flèche ↗ ; 10 px en haut et en bas donnent 44 px pour le doigt. */
+
+.link {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 800;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

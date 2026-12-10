@@ -1,0 +1,40 @@
+/* Écran Réglages : phrase d'introduction, trois groupes de cartes à cocher, puis l'aide
+   « Installer l'app » (titre de section, étapes numérotées par appareil). */
+
+.intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.group {
+  margin-top: var(--space-xl);
+}
+
+.hint {
+  margin: var(--space-s) 0 0;
+  color: var(--color-text-muted);
+}
+
+.installTitle {
+  margin: var(--space-xl) 0 0;
+  padding-bottom: var(--space-s);
+}
+
+.installText {
+  margin: var(--space-m) 0 0;
+}
+
+.platform {
+  margin: var(--space-l) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.steps {
+  margin: var(--space-s) 0 0;
+  padding-left: var(--space-l);
+}
+
+.steps li + li {
+  margin-top: var(--space-xs);
+}

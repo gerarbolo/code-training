@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône de l'app (M5.2) : panneau bleu nuit à liseré blanc, coins arrondis, fond transparent -->
+  <rect width="512" height="512" rx="112" fill="#2a3d58" />
+  <rect x="34" y="34" width="444" height="444" rx="80" fill="none" stroke="#ffffff" stroke-width="20" />
+  <!-- « CT » dessiné en formes simples (pas de police : l’image reste identique partout) -->
+  <path d="M 245.5 200.5 A 78.5 78.5 0 1 0 245.5 311.5" fill="none" stroke="#ffffff" stroke-width="53" />
+  <rect x="280" y="151" width="150" height="53" fill="#ffffff" />
+  <rect x="328.5" y="151" width="53" height="210" fill="#ffffff" />
+</svg>

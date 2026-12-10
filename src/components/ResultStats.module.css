@@ -1,0 +1,27 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+/* Valeur au-dessus, libellé dessous : on inverse l'ordre visuel de <dt>/<dd> */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-weight: 700;
+}

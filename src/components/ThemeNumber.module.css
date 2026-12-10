@@ -1,0 +1,33 @@
+/* Carré arrondi coloré, liseré intérieur blanc, chiffre en Archivo Black (prototype). */
+
+.plate {
+  flex: none;
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-radius: var(--radius-s);
+}
+
+.inner {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 2px solid var(--color-on-signal);
+  border-radius: 9px;
+  color: var(--color-on-signal);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.panel {
+  background: var(--brand-navy);
+}
+
+.signal {
+  background: var(--signal-red);
+}
+
+.go {
+  background: var(--color-go);
+}

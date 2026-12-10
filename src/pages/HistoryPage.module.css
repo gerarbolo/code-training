@@ -1,0 +1,18 @@
+/* Titres de section (classe commune .section-title, global.css) : seulement leurs marges. */
+
+.sectionTitle {
+  margin: var(--space-l) 0 0;
+  padding-bottom: var(--space-s);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Moins de 2 examens : une phrase à la place de la courbe */
+.tooFew {
+  margin: var(--space-m) 0 0;
+  color: var(--color-text-muted);
+}

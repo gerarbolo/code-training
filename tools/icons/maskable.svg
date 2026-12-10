@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône Android « adaptable » (M5.2) : Android la découpe en rond, carré ou goutte ; tout le
+       dessin tient dans le cercle central de 80 % (zone sûre), sans liseré qui serait coupé -->
+  <rect width="512" height="512" fill="#2a3d58" />
+  <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
+  <!-- « CT » dessiné en formes simples (pas de police : l’image reste identique partout) -->
+  <path d="M 245.5 200.5 A 78.5 78.5 0 1 0 245.5 311.5" fill="none" stroke="#ffffff" stroke-width="53" />
+  <rect x="280" y="151" width="150" height="53" fill="#ffffff" />
+  <rect x="328.5" y="151" width="53" height="210" fill="#ffffff" />
+  </g>
+</svg>

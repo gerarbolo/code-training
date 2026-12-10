@@ -1,0 +1,45 @@
+/* Panneau bleu nuit à liseré blanc (prototype, Examens.html). Espacé des éléments qui suivent. */
+
+.panel {
+  margin-bottom: var(--space-l);
+  padding: 4px;
+  /* extérieur = intérieur + marge : les deux courbes restent parallèles */
+  border-radius: calc(var(--radius-l) + 4px);
+  background: var(--color-panel);
+  color: var(--color-panel-text);
+  /* Contour clavier blanc à l'intérieur du panneau : bleu nuit sur bleu nuit, il serait
+     invisible en mode clair (M5.3, contraste 1:1 mesuré ; il faut 3:1) */
+  --color-focus: var(--color-panel-text);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: 14px;
+  border: 3px solid var(--color-panel-text);
+  border-radius: var(--radius-l);
+}
+
+/* Petit titre ciel en capitales (contraste 7:1 sur le bleu nuit) */
+.eyebrow {
+  margin: 0;
+  color: var(--brand-sky);
+  font-size: 1rem; /* 16 px, minimum du projet (13 px dans le prototype) */
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.details {
+  margin: 0 0 var(--space-xs);
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--color-panel-text);
+  font-weight: 700;
+}

@@ -1,0 +1,42 @@
+/* Bouton : 56 px de haut, pleine largeur, sans ombre. */
+
+.button {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-s) var(--space-l);
+  border: 0;
+  border-radius: var(--radius-m);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Action principale : anthracite, capitales espacées */
+.action {
+  background: var(--color-action);
+  color: var(--color-action-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase; /* le texte reste « Valider » pour les lecteurs d'écran */
+}
+
+/* Vert « feu vert », avec liseré comme un panneau (même style que ButtonLink) */
+.go {
+  background: var(--color-go);
+  color: var(--color-go-text);
+  border: 3px solid var(--color-surface);
+}
+
+.secondary {
+  border: var(--border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+/* Désactivé : en pointillés, pour rester lisible */
+.button:disabled {
+  background: transparent;
+  border: 2px dashed var(--color-text-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

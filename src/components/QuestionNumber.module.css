@@ -1,0 +1,25 @@
+.sign {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--signal-red);
+  background: var(--color-sign-surface);
+  color: var(--brand-charcoal);
+  font-family: var(--font-display);
+}
+
+.large {
+  width: 56px;
+  height: 56px;
+  border-width: 7px;
+  font-size: 1.2rem;
+}
+
+.small {
+  width: 44px;
+  height: 44px;
+  border-width: 5px;
+  font-size: 1rem;
+}

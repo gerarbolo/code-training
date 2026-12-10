@@ -1,0 +1,34 @@
+/* Grille de cartes : 2 colonnes sur mobile. Contour épais, sans ombre (direction 6). */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-s);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--touch-target);
+  padding: var(--space-m);
+  border: var(--border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.name {
+  font-family: var(--font-display);
+}
+
+.count {
+  color: var(--color-text-muted);
+}
+
+/* Badge d'une série déjà passée, sous le nombre de questions */
+.badge {
+  margin-top: var(--space-s);
+}

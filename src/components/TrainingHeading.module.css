@@ -1,0 +1,22 @@
+/* Thème et score, séparés de la question par un filet épais (prototype). */
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: var(--border);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 1rem; /* 16 px, minimum du projet (13 px dans le prototype) */
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.theme {
+  margin: 2px 0 0;
+  font-weight: 700;
+}

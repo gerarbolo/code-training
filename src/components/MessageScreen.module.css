@@ -1,0 +1,14 @@
+/* Écran de message plein écran (série inconnue, rien à réviser…) : ces pages n'ont pas le
+   cadre commun (Layout), d'où la largeur et les marges données ici. */
+.screen {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-l);
+}
+
+/* Boutons empilés, à portée du pouce */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}

@@ -1,0 +1,67 @@
+/* Ligne de thème : blanche et arrondie, numéro à gauche ; nom et taux sur la première ligne,
+   détails dessous, puis la barre du taux (prototype, Themes.html : 6 px, fond sable foncé). */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch-target);
+  padding: var(--space-s) 10px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-s);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.percent {
+  flex: none;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  color: var(--color-text-muted);
+}
+
+/* Mention écrite du point faible (la barre rouge seule ne suffirait pas) */
+.weak {
+  color: var(--color-danger);
+  font-weight: 800;
+}
+
+.track {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-progress);
+}
+
+.fillWeak {
+  background: var(--color-danger);
+}

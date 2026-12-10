@@ -1,0 +1,14 @@
+.page {
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+.question {
+  background: var(--color-background-exam);
+}
+
+.content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-l);
+}

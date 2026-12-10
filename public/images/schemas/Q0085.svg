@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0085 : feu tricolore au rouge, avec à sa droite un feu orange clignotant en forme de flèche vers la droite -->
+  <rect width="320" height="200" fill="#b8e0f3"/>
+  <rect x="148" y="150" width="12" height="50" fill="#33343f"/>
+  <rect x="116" y="14" width="76" height="140" rx="14" fill="#33343f"/>
+  <circle cx="154" cy="40" r="18" fill="#ff4b3f"/>
+  <circle cx="154" cy="84" r="18" fill="#5b4a2e"/>
+  <circle cx="154" cy="128" r="18" fill="#2f4a3b"/>
+  <rect x="196" y="22" width="44" height="44" rx="10" fill="#33343f"/>
+  <path d="M206 40 h14 v-8 l12 12 l-12 12 v-8 h-14 z" fill="#ffa21f"/>
+  <g stroke="#ffa21f" stroke-width="3" stroke-linecap="round">
+    <line x1="250" y1="44" x2="262" y2="44"/>
+    <line x1="246" y1="28" x2="256" y2="20"/>
+    <line x1="246" y1="60" x2="256" y2="68"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+/* Avertissement sur plaque jaune (comme la date d'examen), puis liste des sources et note. */
+
+.warning {
+  margin: var(--space-m) 0 0;
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  background: var(--signal-yellow);
+  color: var(--brand-charcoal);
+  font-weight: 700;
+}
+
+.sectionTitle {
+  margin: var(--space-l) 0 0;
+  padding-bottom: var(--space-s);
+}
+
+.list {
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  margin: var(--space-s) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Crédits : liste simple à puces, texte courant */
+.credits {
+  margin: var(--space-s) 0 0;
+  padding-left: var(--space-l);
+}

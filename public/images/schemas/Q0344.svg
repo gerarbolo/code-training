@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Q0344 : intersection sans signalisation ni marquage, vue de dessus ; ma voiture (bleu nuit) arrive par le bas,
+       une voiture (grise) arrive par la droite -->
+  <rect width="320" height="200" fill="#e3dacb"/>
+  <rect x="132" y="0" width="56" height="200" fill="#5b5e6b"/>
+  <rect x="0" y="72" width="320" height="56" fill="#5b5e6b"/>
+  <g transform="translate(174 164)">
+    <rect x="-11" y="-18" width="22" height="36" rx="6" fill="#2a3d58" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-8" y="-15" width="16" height="9" rx="3" fill="#b8e0f3"/>
+  </g>
+  <g transform="translate(236 86) rotate(-90)">
+    <rect x="-11" y="-18" width="22" height="36" rx="6" fill="#c9ccd4" stroke="#33343f" stroke-width="2"/>
+    <rect x="-8" y="-15" width="16" height="9" rx="3" fill="#7789a5"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+/* En-tête « CODE TRAINING » des écrans plein écran (prototype, Resultat.html) : marque à
+   gauche, nom de l'examen éventuel à droite, filet épais dessous. */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0 10px;
+  border-bottom: var(--border);
+  font-weight: 700;
+}
+
+.brand {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

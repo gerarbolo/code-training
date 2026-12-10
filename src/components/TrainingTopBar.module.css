@@ -1,0 +1,32 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 20 petits segments côte à côte */
+.segments {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+}
+
+.segment {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+}
+
+.correct {
+  background: var(--color-success);
+}
+
+.wrong {
+  background: var(--color-danger);
+}
+
+.count {
+  flex: none;
+  font-family: var(--font-display);
+}

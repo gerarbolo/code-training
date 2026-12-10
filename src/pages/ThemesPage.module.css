@@ -1,0 +1,15 @@
+/* Liste des thèmes : une ligne blanche arrondie par thème (prototype, Themes.html). */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Explication du pourcentage, sous l'introduction */
+.hint {
+  color: var(--color-text-muted);
+}
