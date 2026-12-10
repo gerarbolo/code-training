@@ -33,7 +33,7 @@ export function CurrentTrainingCard() {
       <ButtonLink to={`/entrainement/${saved.topic}`} variant="go">
         {texts.currentTraining.resume}
       </ButtonLink>
-      <button type="button" className={styles.abandon} onClick={handleAbandon}>
+      <button type="button" className={`text-button ${styles.abandon}`} onClick={handleAbandon}>
         {texts.currentTraining.abandon}
       </button>
     </InfoPanel>

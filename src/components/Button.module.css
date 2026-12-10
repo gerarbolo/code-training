@@ -24,7 +24,7 @@
 .go {
   background: var(--color-go);
   color: var(--color-go-text);
-  border: 3px solid var(--color-surface);
+  border: 3px solid var(--color-sign-surface); /* blanc aussi en mode sombre, comme un panneau */
 }
 
 .secondary {

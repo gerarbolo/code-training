@@ -55,3 +55,22 @@ function withDefaults(attempt: Attempt): Attempt {
 function isKnownFormat(attempt: Attempt): boolean {
   return attempt?.version === 1 && Array.isArray(attempt.answers)
 }
+
+/**
+ * Demande au navigateur de protéger les données de l'app (audit n°05, BUG-03). Sans cela,
+ * l'historique est rangé « au mieux » : Chrome peut l'effacer de lui-même si le téléphone manque
+ * de place, et c'est la seule copie de la progression (pas de compte). Une fois accordée, la
+ * protection empêche cet effacement automatique ; vider les données du navigateur efface tout.
+ * Chrome décide seul, sans fenêtre (une app installée l'obtient plus facilement) ; Firefox, lui,
+ * pose la question une fois. Renvoie vrai si les données sont protégées.
+ */
+export async function protectStoredData(): Promise<boolean> {
+  try {
+    if (!navigator.storage?.persist) return false // navigateur ancien : rien à demander
+    if (await navigator.storage.persisted()) return true
+    return await navigator.storage.persist()
+  } catch (error) {
+    console.error('Stockage : protection impossible', error)
+    return false
+  }
+}

@@ -2,7 +2,8 @@
 //
 // 1. Logique d'examen (barème, verdict, les trois chronos, reprise) : tools/check-exam.mjs ;
 //    examen aléatoire (tirage, répartition par thème, reprise) : tools/check-random.mjs ;
-//    historique (fiche d'examen, correction revue, badges) : tools/check-history.mjs ;
+//    historique (fiche d'examen, correction revue, badges, protection des données) :
+//    tools/check-history.mjs ;
 //    entraînement par thème et révision des erreurs (tirage, déroulé, reprise, fiche,
 //    liste des erreurs) : tools/check-training.mjs ; répétition espacée (calendrier des
 //    rappels, sujets de séance) : tools/check-review.mjs ; test de niveau (score par thème,
@@ -52,7 +53,12 @@ import {
   checkSettingsStyles,
   checkThemeColor,
 } from './check-settings.mjs'
-import { checkAttempts, checkBestResults, checkExamTimes } from './check-history.mjs'
+import {
+  checkAttempts,
+  checkBestResults,
+  checkExamTimes,
+  checkStoredDataProtection,
+} from './check-history.mjs'
 import { checkLevelTest } from './check-level.mjs'
 import {
   checkDayStreak,
@@ -70,6 +76,7 @@ import {
   checkTrainingAttempt,
   checkTrainingDraw,
   checkTrainingFlow,
+  checkNextDelay,
   checkTrainingResume,
   checkTrainingThemes,
 } from './check-training.mjs'
@@ -246,6 +253,7 @@ try {
     randomExam: await server.ssrLoadModule('/src/lib/randomExam.ts'),
     examSubject: await server.ssrLoadModule('/src/lib/examSubject.ts'),
     attempt: await server.ssrLoadModule('/src/lib/attempt.ts'),
+    history: await server.ssrLoadModule('/src/lib/history.ts'),
     trainingSession: await server.ssrLoadModule('/src/lib/trainingSession.ts'),
     trainingDraw: await server.ssrLoadModule('/src/lib/trainingDraw.ts'),
     savedTraining: await server.ssrLoadModule('/src/lib/savedTraining.ts'),
@@ -278,9 +286,11 @@ try {
   checkExamTimes(app, check)
   checkAttempts(app, check)
   checkBestResults(app, check)
+  await checkStoredDataProtection(app, check)
   checkTrainingThemes(app, check)
   checkTrainingDraw(app, check)
   checkTrainingFlow(app, check)
+  checkNextDelay(app, check)
   checkCheckedResults(app, check)
   checkTrainingResume(app, check)
   checkTrainingAttempt(app, check)

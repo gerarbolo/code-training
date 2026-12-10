@@ -8,8 +8,19 @@ import styles from './HistoryStats.module.css'
 type HistoryStatsProps = {
   examCount: number
   lastScore: number | null // null : aucun examen encore
-  bestScore: number
+  bestScore: number | null // null : aucun examen encore
   streakDays: number // jours d'entraînement de suite (lib/progress.ts)
+}
+
+/** Un score, ou « – » (lu « aucun ») tant qu'aucun examen n'a été passé. */
+function renderScore(score: number | null) {
+  if (score !== null) return score
+  return (
+    <>
+      <span aria-hidden="true">{texts.history.noScore}</span>
+      <span className="visually-hidden">{texts.history.noScoreLabel}</span>
+    </>
+  )
 }
 
 export function HistoryStats({ examCount, lastScore, bestScore, streakDays }: HistoryStatsProps) {
@@ -21,18 +32,11 @@ export function HistoryStats({ examCount, lastScore, bestScore, streakDays }: Hi
       </div>
       <div className={styles.stat}>
         <dt className={styles.label}>{texts.history.lastScore}</dt>
-        <dd className={`${styles.value} ${styles.disc}`}>
-          {lastScore ?? (
-            <>
-              <span aria-hidden="true">{texts.history.noScore}</span>
-              <span className="visually-hidden">{texts.history.noScoreLabel}</span>
-            </>
-          )}
-        </dd>
+        <dd className={`${styles.value} ${styles.disc}`}>{renderScore(lastScore)}</dd>
       </div>
       <div className={styles.stat}>
         <dt className={styles.label}>{texts.history.bestScore}</dt>
-        <dd className={`${styles.value} ${styles.disc}`}>{bestScore}</dd>
+        <dd className={`${styles.value} ${styles.disc}`}>{renderScore(bestScore)}</dd>
       </div>
       <div className={styles.stat}>
         <dt className={styles.label}>{texts.history.streak(streakDays)}</dt>

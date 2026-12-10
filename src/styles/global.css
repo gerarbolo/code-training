@@ -55,6 +55,8 @@
   --color-danger: var(--signal-red); /* contours et icônes « faux » dans la correction */
   --color-danger-soft: var(--signal-red-soft);
   --color-link: var(--brand-charcoal);
+  /* voile derrière la fenêtre de pause : anthracite du prototype à 72 %, assombrit l'écran */
+  --color-scrim: color-mix(in srgb, var(--brand-charcoal) 72%, transparent);
 
   /* --- Typographie --- */
   --font-display: 'Archivo Black', 'Archivo', system-ui, sans-serif; /* titres et chiffres */
@@ -104,6 +106,8 @@
   --color-success-soft: #1f3a2e;
   --color-danger: #f2948c;
   --color-danger-soft: #45262a;
+  /* l'anthracite est plus clair que le fond sombre : il éclaircirait l'écran (audit n°05, BUG-06) */
+  --color-scrim: rgb(0 0 0 / 60%);
 }
 
 /* Taille du texte (F-040) : toutes les tailles de police sont en rem, elles suivent donc la

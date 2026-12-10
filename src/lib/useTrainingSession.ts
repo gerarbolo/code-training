@@ -61,7 +61,7 @@ export function useTrainingSession({ topic, items, resumeFrom }: TrainingSetup) 
   // L'heure est lue ici, au moment de l'action, puis transmise à la logique pure
   const actions = {
     toggle: (letter: Letter) => dispatch({ type: 'toggle', letter }),
-    check: () => dispatch({ type: 'check' }),
+    check: () => dispatch({ type: 'check', now: Date.now() }),
     next: () => dispatch({ type: 'next', now: Date.now() }),
     restart: () => dispatch({ type: 'restart', now: Date.now() }),
     showCorrection: () => dispatch({ type: 'showCorrection' }),

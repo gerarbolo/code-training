@@ -74,10 +74,10 @@ export function checkTrainingDraw(app, check) {
 export function checkTrainingFlow({ trainingSession }, check) {
   const { createTrainingState, trainingReducer } = trainingSession
   let state = createTrainingState(20, 1000)
-  const emptyCheck = trainingReducer(state, { type: 'check' })
+  const emptyCheck = trainingReducer(state, { type: 'check', now: 1500 })
   state = trainingReducer(state, { type: 'toggle', letter: 'B' })
   const tooEarly = trainingReducer(state, { type: 'next', now: 2000 })
-  state = trainingReducer(state, { type: 'check' })
+  state = trainingReducer(state, { type: 'check', now: 3000 })
   const frozen = trainingReducer(state, { type: 'toggle', letter: 'C' })
   check(
     emptyCheck.phase === 'question' &&
@@ -90,7 +90,7 @@ export function checkTrainingFlow({ trainingSession }, check) {
   for (let index = 0; index < 20; index += 1) {
     if (state.phase === 'question') {
       state = trainingReducer(state, { type: 'toggle', letter: 'A' })
-      state = trainingReducer(state, { type: 'check' })
+      state = trainingReducer(state, { type: 'check', now: 4000 + index })
     }
     state = trainingReducer(state, { type: 'next', now: 5000 + index })
   }
@@ -116,18 +116,43 @@ export function checkCheckedResults({ trainingSession }, check) {
   let small = createTrainingState(3, 0)
   for (const letter of ['A', 'B']) {
     small = trainingReducer(small, { type: 'toggle', letter })
-    small = trainingReducer(small, { type: 'check' })
-    small = trainingReducer(small, { type: 'next', now: 1 })
+    small = trainingReducer(small, { type: 'check', now: 0 })
+    small = trainingReducer(small, { type: 'next', now: 1000 })
   }
   const beforeCheck = trainingSession.getCheckedResults(small, questions)
   small = trainingReducer(small, { type: 'toggle', letter: 'A' })
   const afterCheck = trainingSession.getCheckedResults(
-    trainingReducer(small, { type: 'check' }),
+    trainingReducer(small, { type: 'check', now: 2000 }),
     questions,
   )
   check(
     beforeCheck.join() === 'true,false,' && afterCheck.join() === 'true,false,true',
     'entraînement : juste / faux des questions déjà corrigées, la question affichée seulement après « Vérifier »',
+  )
+}
+
+/**
+ * Double appui sur « Vérifier » (audit n°05, BUG-02) : « Question suivante » est ignoré pendant
+ * NEXT_DELAY_MS, puis accepté ; une séance reprise en pleine correction n'attend pas.
+ */
+export function checkNextDelay({ trainingSession }, check) {
+  const { createTrainingState, trainingReducer, resumeTrainingState, NEXT_DELAY_MS } =
+    trainingSession
+  let state = createTrainingState(20, 0)
+  state = trainingReducer(state, { type: 'toggle', letter: 'A' })
+  state = trainingReducer(state, { type: 'check', now: 10000 })
+  const doubleTap = trainingReducer(state, { type: 'next', now: 10200 })
+  const afterDelay = trainingReducer(state, { type: 'next', now: 10000 + NEXT_DELAY_MS })
+  const resumed = resumeTrainingState(trainingSession.getTrainingProgress(state))
+  const resumedNext = trainingReducer(resumed, { type: 'next', now: 10001 })
+  check(
+    NEXT_DELAY_MS === 500 &&
+      doubleTap.phase === 'feedback' &&
+      doubleTap.currentIndex === 0 &&
+      afterDelay.currentIndex === 1 &&
+      afterDelay.checkedAt === null &&
+      resumedNext.currentIndex === 1,
+    'entraînement : « Question suivante » ignoré 0,5 s après « Vérifier » (double appui), puis accepté',
   )
 }
 
@@ -137,7 +162,7 @@ export function checkTrainingResume(app, check) {
   const items = trainingDraw.drawTraining('secours', new Set(), seededRandom(7))
   let state = trainingSession.createTrainingState(items.length, 4000)
   state = trainingSession.trainingReducer(state, { type: 'toggle', letter: 'C' })
-  state = trainingSession.trainingReducer(state, { type: 'check' })
+  state = trainingSession.trainingReducer(state, { type: 'check', now: 4500 })
   const progress = trainingSession.getTrainingProgress(state)
   const record = { version: 2, topic: 'secours', items, ...progress }
   const parsed = savedTraining.parseSavedTraining(JSON.stringify(record))

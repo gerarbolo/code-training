@@ -79,6 +79,10 @@ Le reste relève du rangement :
 | AUDIT_04 FAC-01 | ✅ Tranché | M4.4 reportée en M7 |
 | AUDIT_01, points `tools/` | ⏳ Toujours présents | Comme prévu, à traiter à la prochaine modification de l'extraction |
 
+## Suite donnée
+
+- **2026-12-10** : lot 1 appliqué à la demande de l'utilisateur (BUG-01 à BUG-07 ; BUG-06 : liseré blanc choisi par l'utilisateur). Détail et vérifications dans Docs/MILESTONES.md (fin de M6), K-019 et K-020 dans Docs/KNOWLEDGES.md. Lots 2, 3, 5 et 6 en attente.
+
 ## Constats
 
 ### 1. Bugs

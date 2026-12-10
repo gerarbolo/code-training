@@ -34,6 +34,10 @@
 
 .error::before {
   content: '✕ ';
+  /* Croix décorative : texte de remplacement vide, pour que les lecteurs d'écran ne lisent pas
+     « signe de multiplication » (audit n°05, BUG-05). La ligne du dessus sert aux navigateurs
+     qui ne comprennent pas cette forme. */
+  content: '✕ ' / '';
 }
 
 .hint {

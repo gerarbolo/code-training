@@ -34,6 +34,10 @@ export function ExamPage() {
   const isRandom = examId === RANDOM_EXAM_ID
   const series = isRandom ? undefined : getSeriesById(examId)
   const [launched, setLaunched] = useState<LaunchedExam | null>(null)
+  // Examen en cours enregistré, lu une seule fois à l'ouverture de l'écran (comme
+  // TrainingLauncher, K-009) : l'enregistrement est effacé à la fin de l'examen, et le relire à
+  // chaque affichage remplacerait alors le résultat par « Prêt ? » (audit n°05, BUG-07)
+  const [currentExam] = useState(loadCurrentExam)
   // Titre d'onglet : nom de l'examen, ou « série introuvable » (message ci-dessous)
   usePageTitle(
     isRandom || series ? texts.examTitle(series ? series.no : null) : texts.exam.unknownSeries,
@@ -49,7 +53,6 @@ export function ExamPage() {
     )
   }
 
-  const currentExam = loadCurrentExam()
   // Examen à afficher : celui lancé ici (si l'adresse n'a pas changé), sinon celui à reprendre
   const exam: LaunchedExam | null =
     launched?.subject.id === examId

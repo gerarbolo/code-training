@@ -22,8 +22,8 @@
 }
 
 .sheet::backdrop {
-  /* anthracite du prototype à 72 % : assombrit l'écran derrière */
-  background: color-mix(in srgb, var(--brand-charcoal) 72%, transparent);
+  /* voile qui assombrit l'écran derrière, dans les deux modes */
+  background: var(--color-scrim);
 }
 
 .panel {

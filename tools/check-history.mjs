@@ -97,7 +97,10 @@ export function checkAttempts(
   }
 }
 
-/** Meilleurs résultats par série (badges) et meilleur score global (tuile de l'historique). */
+/**
+ * Meilleurs résultats par série (badges) et meilleur score global (tuile de l'historique) ;
+ * sans examen, pas de score (« – » à l'écran, audit n°05, BUG-04).
+ */
 export function checkBestResults({ attempt }, check) {
   const fake = (examId, score) => ({
     kind: 'exam',
@@ -124,7 +127,51 @@ export function checkBestResults({ attempt }, check) {
       !best.has('S03') &&
       best.size === 2 &&
       attempt.getBestScore(attempts) === 37 &&
-      attempt.getBestScore([]) === 0,
-    'badges : S01 réussie (meilleur 37), S02 faite (30), S03 sans badge ; meilleur score 37 ; entraînement ignoré',
+      attempt.getBestScore([]) === null &&
+      attempt.getBestScore([training]) === null,
+    'badges : S01 réussie (meilleur 37), S02 faite (30), S03 sans badge ; meilleur score 37 ; entraînement ignoré ; aucun score sans examen',
+  )
+}
+
+/**
+ * Protection des données (audit n°05, BUG-03), avec un faux `navigator.storage` : déjà protégées,
+ * protection accordée ou refusée, navigateur sans cette fonction, erreur du navigateur.
+ */
+export async function checkStoredDataProtection({ history }, check) {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  const originalError = console.error
+  console.error = () => {} // le cas « erreur » écrit un message attendu : inutile de l'afficher
+  const results = []
+  let persistCalls = 0
+  const fakeStorage = (persisted, granted) => ({
+    persisted: async () => persisted,
+    persist: async () => {
+      persistCalls += 1
+      return granted
+    },
+  })
+  const cases = [
+    fakeStorage(true, false), // déjà protégées : rien à redemander
+    fakeStorage(false, true), // accordée
+    fakeStorage(false, false), // refusée
+    undefined, // navigateur sans navigator.storage
+    {
+      persisted: async () => {
+        throw new Error('refus')
+      },
+    },
+  ]
+  try {
+    for (const storage of cases) {
+      Object.defineProperty(globalThis, 'navigator', { value: { storage }, configurable: true })
+      results.push(await history.protectStoredData())
+    }
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', original)
+    console.error = originalError
+  }
+  check(
+    results.join() === 'true,true,false,false,false' && persistCalls === 2,
+    'stockage : protection des données demandée au navigateur seulement si besoin, sans erreur possible',
   )
 }

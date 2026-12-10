@@ -23,6 +23,8 @@ Dernière mise à jour : 2026-12-10
 | K-016 | Contour clavier invisible sur les boutons des panneaux bleus (mode clair) ; mesure du focus trompeuse | Style, outillage de test | 2026-12-10 |
 | K-017 | `npm run preview` : page blanche après le passage au dossier `/code-training/` | Configuration (Vite), mise en ligne | 2026-12-10 |
 | K-018 | Mise en ligne : « No artifacts named "github-pages" were found » à l'étape « Publier », par intermittence | Mise en ligne (GitHub Actions) | 2026-12-10 |
+| K-019 | Bouton « Abandonner » de l'entraînement en cours affiché en petit bouton gris (13 px, 21 px de haut) | Style | 2026-12-10 |
+| K-020 | Double appui sur « Vérifier » : la correction de la question est sautée | Entraînement | 2026-12-10 |
 
 ---
 
@@ -298,3 +300,32 @@ Dernière mise à jour : 2026-12-10
 **Remèdes**
 - Recette découpée en deux tâches (`build` : construire et envoyer ; `deploy` : publier, avec `needs: build`), comme le modèle officiel de GitHub `pages/nextjs.yml` (actions/starter-workflows). Les personnes touchées disent que cela règle le problème.
 - Si l'erreur revient malgré tout : relancer depuis l'onglet Actions (« Re-run all jobs »).
+
+### K-019 — Bouton « Abandonner » de l'entraînement en cours affiché en petit bouton gris (13 px, 21 px de haut)
+**Date** : 2026-12-10 · **Module** : Style (`CurrentTrainingCard`) · **Mots-clés** : text-button, Abandonner, bouton par défaut, Arial 13 px, cible 44 px, audit n°05 BUG-01
+
+**Symptômes**
+- Écran Thèmes, carte « Entraînement en cours » : « Abandonner » apparaît comme un bouton gris du navigateur (texte blanc 13 px en Arial, 21 px de haut), au lieu du lien souligné de la carte « Examen en cours ».
+
+**Causes**
+- L'audit n°03 a déplacé le style des boutons-liens dans la classe commune `.text-button` (`global.css`) et ne l'a ajoutée qu'à `CurrentExamCard`. `CurrentTrainingCard`, qui emprunte le même fichier de style, n'avait plus que la couleur ; `global.css` ne remet pas à zéro le style des `<button>`.
+
+**Remèdes**
+- `className={`text-button ${styles.abandon}`}` dans `CurrentTrainingCard.tsx`, comme `CurrentExamCard.tsx`.
+- Vérifié dans le navigateur, en clair et en sombre : souligné, 16 px, 44 px de haut, fond transparent.
+- À retenir : quand un style devient une classe commune, chercher tous les fichiers qui empruntaient l'ancien style (ici, l'import de `CurrentExamCard.module.css`). Les deux cartes « en cours » restent presque des copies (audit n°05, DUP-02).
+
+### K-020 — Double appui sur « Vérifier » : la correction de la question est sautée
+**Date** : 2026-12-10 · **Module** : Entraînement (`trainingSession.ts`) · **Mots-clés** : double appui, double clic, Vérifier, Question suivante, même place, correction sautée, NEXT_DELAY_MS, audit n°05 BUG-02
+
+**Symptômes**
+- En entraînement, deux appuis rapides sur « Vérifier » (150 à 250 ms d'écart, essayé dans le navigateur) passent directement à la question suivante : la correction et « À retenir » de la question ne s'affichent jamais. La réponse est bien comptée dans le bilan.
+
+**Causes**
+- « Question suivante » remplace « Vérifier » exactement au même endroit : React réutilise le même bouton, et le second appui déclenche « Question suivante ». En examen, le même geste est sans effet : « Valider » est inactif tant que rien n'est coché.
+
+**Remèdes**
+- `trainingReducer` note l'heure de « Vérifier » (`checkedAt`) et ignore « Question suivante » pendant `NEXT_DELAY_MS` = 500 ms. Une séance reprise n'attend pas (`checkedAt` à null).
+- Contrôle `checkNextDelay` (`tools/check-training.mjs`) ; il échoue sans le délai (contre-essai fait).
+- Vérifié dans le navigateur : double appui à 150 ms, la correction reste affichée ; un appui normal ensuite passe à la question suivante.
+

@@ -127,7 +127,11 @@ export function getBestResults(attempts: Attempt[]): Map<string, BestResult> {
   return best
 }
 
-/** Meilleur score de tous les examens, entraînements exclus (0 s'il n'y en a aucun). */
-export function getBestScore(attempts: Attempt[]): number {
-  return getExamAttempts(attempts).reduce((best, attempt) => Math.max(best, attempt.score), 0)
+/**
+ * Meilleur score de tous les examens, entraînements exclus ; null s'il n'y en a aucun (un 0
+ * affiché se lirait comme un vrai score, audit n°05, BUG-04).
+ */
+export function getBestScore(attempts: Attempt[]): number | null {
+  const scores = getExamAttempts(attempts).map((attempt) => attempt.score)
+  return scores.length === 0 ? null : Math.max(...scores)
 }
