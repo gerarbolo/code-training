@@ -1,9 +1,11 @@
 // Écran Réglages (F-039, F-040, F-042, M5.1) : thème, taille du texte et chrono par défaut,
 // puis l'aide « Installer l'app » sur iPhone et Android (F-037, M5.2).
+// En bas, les liens vers les mentions légales et la confidentialité (F-044, M6.2).
 // Ouvert par le lien « Réglages » en haut à droite (choix de l'utilisateur, 2026-12-10).
 // Chaque choix s'applique tout de suite et reste enregistré sur l'appareil.
 
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { ChoiceCards } from '../components/ChoiceCards'
 import { TimerChoice } from '../components/TimerChoice'
 import {
@@ -88,7 +90,7 @@ export function SettingsPage() {
       </div>
 
       {/* Sur iPhone, le navigateur ne propose aucun bouton « Installer » : on explique le geste */}
-      <h2 className={`section-title ${styles.installTitle}`}>{texts.settings.installTitle}</h2>
+      <h2 className={`section-title ${styles.sectionTitle}`}>{texts.settings.installTitle}</h2>
       <p className={styles.installText}>{texts.settings.installIntro}</p>
       {texts.settings.installPlatforms.map((platform) => (
         <div key={platform.name}>
@@ -101,6 +103,16 @@ export function SettingsPage() {
         </div>
       ))}
       <p className={styles.hint}>{texts.settings.installNote}</p>
+
+      <h2 className={`section-title ${styles.sectionTitle}`}>{texts.settings.legalTitle}</h2>
+      <ul className={styles.legalLinks}>
+        <li>
+          <Link to="/mentions-legales">{texts.legal.noticeTitle}</Link>
+        </li>
+        <li>
+          <Link to="/confidentialite">{texts.legal.privacyTitle}</Link>
+        </li>
+      </ul>
     </section>
   )
 }

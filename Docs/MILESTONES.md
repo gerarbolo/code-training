@@ -10,8 +10,8 @@ Dernière mise à jour : 2026-12-10
 | M2 | Entraînement | F-011 à F-014, F-050 | 4/4 | 🔍 | ✅ |
 | M3 | Progression | F-017 à F-020, F-049, F-051 | 5/5 | | ✅ |
 | M4 | Pédagogie et médias | F-021 à F-025, F-034, F-035, F-045 | 4/5 | | 🚧 |
-| M5 | Confort, PWA, accessibilité | F-037 à F-042 | 2/3 | | 🚧 |
-| M6 | Mise en ligne et comptes | F-027 à F-029, F-043, F-044 | 0/4 | 🔍 | 🚧 |
+| M5 | Confort, PWA, accessibilité | F-037 à F-042 | 3/3 | | ✅ |
+| M6 | Mise en ligne et comptes | F-027 à F-029, F-043, F-044 | 2/4 | 🔍 | 🚧 |
 | M7 | Plus tard | F-032, F-046 à F-048, F-052 | — | | 📝 |
 
 Statuts : 📝 À faire · 🚧 En cours · ✅ Fait
@@ -384,7 +384,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Critère de fin** : les réglages sont conservés après rechargement.
 - **Terminée le** : 2026-12-10
 
-### M5.2 — Installation et hors ligne · 🚧 (essai sur téléphone en attente de la mise en ligne)
+### M5.2 — Installation et hors ligne · ✅
 - **Fonctionnalités** : F-037, F-038
 - **Choix de l'utilisateur (2026-12-10)** : icône « CT » en panneau bleu nuit ; nouvelle version appliquée au prochain lancement (jamais de rechargement pendant un examen) ; aide « Installer l'app » dans Réglages.
 - **Tâches** :
@@ -392,10 +392,10 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
   - [x] Icônes : dessins `tools/icons/*.svg`, images produites par `tools/make_icons.swift` (192, 512, « adaptable » Android 512, iPhone 180, SVG pour l'onglet)
   - [x] Aide « Installer l'app » dans Réglages (iPhone avec Safari, Android avec Chrome ; libellés vérifiés le 2026-12-10)
   - [x] Contrôles `tools/check-pwa.mjs` (construction dans un dossier temporaire : tous les fichiers gardés hors ligne, mise à jour qui attend, manifest et icônes à la bonne taille), contre-essais faits
-  - [ ] Essai sur téléphone : installer l'app, passer en mode avion, faire un examen (demande une adresse https : après M6.1)
-- **Vérifié** (2026-12-10) : version construite (`npm run preview`) ouverte une fois dans Chrome, puis **serveur arrêté** : Accueil, Séries, Thèmes, Historique, Repères, Panneaux (30 images sur 30), Sources et Réglages s'ouvrent ; examen S01 ouvert par lien direct, avec le panneau (Q2) et le schéma (Q4) ; polices et icônes présentes ; aucune erreur. Non testé : l'arrivée d'une nouvelle version (vérifiée seulement par la configuration contrôlée), Safari, un vrai téléphone.
+  - [x] Essai sur téléphone : app installée depuis https://gerarbolo.github.io/code-training/, puis utilisée en mode avion (fait par l'utilisateur, 2026-12-10)
+- **Vérifié** (2026-12-10) : version construite (`npm run preview`) ouverte une fois dans Chrome, puis **serveur arrêté** : Accueil, Séries, Thèmes, Historique, Repères, Panneaux (30 images sur 30), Sources et Réglages s'ouvrent ; examen S01 ouvert par lien direct, avec le panneau (Q2) et le schéma (Q4) ; polices et icônes présentes ; aucune erreur. Non testé : l'arrivée d'une nouvelle version (vérifiée seulement par la configuration contrôlée).
 - **Critère de fin** : l'app installée sur téléphone fonctionne en mode avion.
-- **Terminée le** : —
+- **Terminée le** : 2026-12-10
 
 ### M5.3 — Accessibilité · ✅
 - **Fonctionnalités** : F-041
@@ -409,7 +409,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 - **Critère de fin** : un examen se passe entièrement au clavier ; contrastes AA vérifiés.
 - **Terminée le** : 2026-12-10
 
-**Terminée le** : —
+**Terminée le** : 2026-12-10
 
 ---
 
@@ -418,7 +418,7 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
 **Dépend de** : M1 à M5
 **Fonctionnalités** : F-027 à F-029, F-043, F-044
 
-### M6.1 — Hébergement · 🚧
+### M6.1 — Hébergement · ✅
 - **Fonctionnalités** : F-043
 - **Tâches** :
   - [x] Choisir l'hébergeur : GitHub Pages, dépôt public, adresse gratuite `<compte>.github.io/code-training/`, mise en ligne automatique (choix de l'utilisateur, 2026-12-10)
@@ -426,16 +426,22 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
   - [x] Essai de la version construite servie comme par GitHub Pages : lien direct, 30 panneaux, navigation, page introuvable, service worker, puis hors ligne (2026-12-10)
   - [x] Dépôt public `gerarbolo/code-training` créé, Pages activé (source « GitHub Actions »), premier envoi : mise en ligne réussie en 22 s (2026-12-10)
   - [x] Essai en ligne sur ordinateur (https://gerarbolo.github.io/code-training/) : lien direct, 30 panneaux, navigation, page introuvable, service worker, puis hors ligne (2026-12-10)
-  - [ ] Essai en ligne sur téléphone (installation, affichage)
-  - [ ] Essai en mode avion sur téléphone reporté de M5.2 (le mode hors ligne demande une adresse https)
+  - [x] Essai en ligne sur téléphone : installation et mode avion (fait par l'utilisateur, 2026-12-10)
 - **Critère de fin** : l'app est accessible à son adresse publique.
-- **Terminée le** : —
+- **Terminée le** : 2026-12-10
 
-### M6.2 — Pages légales · 📝
+### M6.2 — Pages légales · ✅
 - **Fonctionnalités** : F-044
-- **Tâches** : [ ] Mentions légales, politique de confidentialité
-- **Critère de fin** : pages accessibles depuis toutes les pages de l'app.
-- **Terminée le** : —
+- **Choix de l'utilisateur (2026-12-10)** : éditeur présenté sous le nom de l'app (édition non professionnelle) ; adresse de contact fournie plus tard ; app cachée des moteurs de recherche pour l'instant ; liens seulement dans Réglages.
+- **Tâches** :
+  - [x] Écran « Mentions légales » : éditeur, hébergeur (GitHub, Inc., vérifié sur docs.github.com), contenu et droit d'auteur, limites
+  - [x] Écran « Confidentialité » : rien envoyé à l'éditeur, données gardées sur l'appareil, comment les effacer, adresses IP enregistrées par GitHub, signalement d'erreur, réclamation à la CNIL
+  - [x] Liens en fin de Réglages ; partie « Contact » prête (`CONTACT_EMAIL`, cachée tant qu'elle est vide) ; balise `noindex`
+  - [x] Contrôles `tools/check-legal.mjs` (liens, typographie, accès depuis Réglages, `noindex`)
+- **Vérifié** (2026-12-10) : dans Chrome, en 390 px, thèmes clair et sombre : 0 problème axe-core, 0 contraste insuffisant, titres sans saut, contour clavier visible sur les 8 éléments atteints au clavier, focus sur le titre à l'ouverture, aucun débordement ; liens extérieurs dans un nouvel onglet, lien vers « Sources et limites » ; partie « Contact » essayée avec une adresse de test puis remise à vide.
+- **Reste ouvert** : l'adresse de contact ; l'identité donnée à l'hébergeur, condition de l'anonymat (non vérifié qu'un compte GitHub suffise).
+- **Critère de fin** : pages accessibles depuis l'app (choix : depuis Réglages, présent en haut de chaque écran).
+- **Terminée le** : 2026-12-10
 
 ### M6.3 — Comptes facultatifs · 📝
 - **Fonctionnalités** : F-027

@@ -14,7 +14,8 @@
 //    réglages (thème, taille du texte, script de index.html) : tools/check-settings.mjs ;
 //    app installable et hors ligne (fichiers gardés, manifest, icônes) : tools/check-pwa.mjs ;
 //    accessibilité (titre d'onglet de chaque écran, contour clavier dans les panneaux bleus) :
-//    tools/check-accessibility.mjs.
+//    tools/check-accessibility.mjs ; textes légaux (liens, typographie, accès depuis Réglages,
+//    « noindex ») : tools/check-legal.mjs.
 // 2. Les 80 séries telles que l'app les affiche, comparées au texte du PDF : énoncé,
 //    ordre des réponses et bonnes réponses de chacune des 3 200 questions (M1.1),
 //    et conseil de fin de série (M1.3) ; fiches « Repères essentiels » (p. 3) et conseils
@@ -40,6 +41,7 @@ import { checkDateInput, checkExamDateParsing, checkRevisionPhase } from './chec
 import { checkSignEntries, checkSignGroups, checkSignSearch } from './check-signs.mjs'
 import { checkIllustrations } from './check-illustrations.mjs'
 import { checkPageTitles, checkPanelFocus } from './check-accessibility.mjs'
+import { checkLegalAccess, checkLegalTexts } from './check-legal.mjs'
 import { checkInstallableApp } from './check-pwa.mjs'
 import { checkErrorReport } from './check-report.mjs'
 import { checkIndexScript, checkSettingsParsing, checkSettingsStyles } from './check-settings.mjs'
@@ -303,6 +305,8 @@ try {
   await checkInstallableApp(check, ROOT)
   checkPageTitles(app, check, ROOT)
   checkPanelFocus(check, ROOT)
+  checkLegalTexts(app, check, ROOT)
+  checkLegalAccess(check, ROOT)
   console.log('2. Les 80 séries et les pages Repères et conseils comparées au PDF')
   checkAllSeries(app, pdfSeries)
   checkGuidePages(app)

@@ -1,5 +1,5 @@
 /* Écran Réglages : phrase d'introduction, trois groupes de cartes à cocher, puis l'aide
-   « Installer l'app » (titre de section, étapes numérotées par appareil). */
+   « Installer l'app » (titre de section, étapes numérotées par appareil) et les liens légaux. */
 
 .intro {
   margin: 0;
@@ -15,7 +15,7 @@
   color: var(--color-text-muted);
 }
 
-.installTitle {
+.sectionTitle {
   margin: var(--space-xl) 0 0;
   padding-bottom: var(--space-s);
 }
@@ -37,4 +37,17 @@
 
 .steps li + li {
   margin-top: var(--space-xs);
+}
+
+/* Liens légaux : un par ligne, avec une hauteur de 44 px pour le doigt */
+.legalLinks {
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legalLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

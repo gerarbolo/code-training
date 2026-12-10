@@ -69,9 +69,12 @@ App/
 │   ├── check-pwa.mjs       # contrôles du hors-ligne et de l'installation (construit l'app dans un dossier temporaire)
 │   ├── check-level.mjs     # contrôles du test de niveau (score par thème, conseil)
 │   ├── check-progress.mjs  # contrôles du tableau de bord (courbe, jours de suite, taux par thème, indice prêt, parcours)
+│   ├── check-accessibility.mjs # titre d'onglet de chaque écran, contour clavier des panneaux bleus
+│   ├── check-legal.mjs     # textes légaux : liens, typographie, accès depuis Réglages, « noindex »
 │   ├── pdf-text.mjs        # relecture simplifiée du texte du PDF, pour check.mjs
 │   └── out/                # fichiers intermédiaires et rapport d'extraction
-├── index.html           # page HTML d'entrée (langue fr, titre) ; petit script qui pose thème et taille du texte avant l'affichage
+├── .github/workflows/deploy.yml # mise en ligne automatique sur GitHub Pages (M6.1)
+├── index.html           # page HTML d'entrée (langue fr, titre, « noindex ») ; petit script qui pose thème et taille du texte avant l'affichage
 ├── package.json         # dépendances et commandes npm
 ├── vite.config.ts       # réglages de Vite (accès Wi-Fi, seuil de taille, app installable et hors ligne)
 ├── tsconfig*.json       # réglages de TypeScript (mode strict)
@@ -97,6 +100,8 @@ App/
 │   │   ├── guidedPath.ts   # parcours guidé : étapes faites, étape en cours, examen débloqué
 │   │   ├── progress.ts     # tableau de bord : examens de la courbe, jours de suite
 │   │   ├── errorReport.ts  # e-mail « Signaler une erreur » ; adresse de réception (REPORT_EMAIL)
+│   │   ├── contact.ts      # adresse de contact des textes légaux (CONTACT_EMAIL, vide pour l'instant)
+│   │   ├── publicUrl.ts    # adresse d'un fichier de public/ sous le dossier de publication (/code-training/)
 │   │   ├── illustrations.ts # questions illustrées par un schéma et adresse du schéma
 │   │   ├── questionSources.ts # source officielle d'une question (règles par sujet)
 │   │   ├── signLexicon.ts  # lexique des panneaux : famille officielle, recherche, rangement
@@ -197,7 +202,7 @@ Chaque composant a son fichier de style à côté (`Nom.module.css`) : ces style
 - **Rôle** : thème (`auto`, `light`, `dark`) et taille du texte (`normal`, `large`, `xlarge`) enregistrés dans le `localStorage` (clés `code-training.theme` et `code-training.text-size`) et montrés par deux attributs de `<html>` : `data-theme` (`light` ou `dark`, jamais `auto` : `resolveTheme` tranche avec le réglage du système) et `data-text-size`. `changeTheme` et `changeTextSize` enregistrent et appliquent ; `startAppearance` (appelée par `main.tsx`) applique au démarrage et, en mode automatique, suit le système s'il change pendant que l'app est ouverte (`matchMedia(...).addEventListener('change')`). Le chrono par défaut reste dans `timerPreference.ts`, partagé avec l'écran de départ d'un examen.
 - **Points d'attention** : le script de `index.html` applique les mêmes réglages **avant** le premier affichage (sinon un éclair de fond clair en mode sombre) ; il reprend les clés et la règle d'`appearance.ts` en JavaScript simple. `checkIndexScript` l'exécute et le compare à l'app : modifier l'un sans l'autre fait échouer `npm run check`. Valeur inconnue ou stockage refusé : thème automatique, taille normale.
 
-### App installable et hors ligne (`vite.config.ts`, `public/icons/`) — fait, essai téléphone en attente (M5.2)
+### App installable et hors ligne (`vite.config.ts`, `public/icons/`) — fait (M5.2)
 - **Rôle** : `vite-plugin-pwa` produit, à chaque `npm run build`, la fiche d'identité de l'app (`manifest.webmanifest` : nom, français, plein écran, couleurs sable, icônes) et un service worker (`sw.js`, Workbox, stratégie `generateSW`) enregistré par `registerSW.js`. Au premier passage, il garde sur l'appareil tous les fichiers de l'app (63 : code avec les 500 questions, styles, polices woff2, 30 panneaux, 9 schémas, icônes) et sert ensuite toute adresse de l'app (`/examen/S12`…) avec `index.html`, même sans réseau. La progression (IndexedDB, `localStorage`) était déjà sur l'appareil.
 - **Mises à jour** : `registerType: 'prompt'` sans bandeau (choix de l'utilisateur) : la nouvelle version se télécharge, puis attend que l'app soit fermée et rouverte ; les anciens fichiers sont effacés ensuite (`cleanupOutdatedCaches`). Jamais de rechargement pendant un examen.
 - **Points d'attention** : seule la version construite a un service worker (rien avec `npm run dev`) ; il ne s'active que sur https ou `localhost`. Les extensions gardées sont listées dans `workbox.globPatterns` : un nouveau type de fichier (ex. `.webp`, `.jpg`) doit y être ajouté, sinon `npm run check` échoue. Icônes : modifier les SVG de `tools/icons/`, puis `swift tools/make_icons.swift`. Aide à l'installation : `texts.settings.install…`, affichée dans `SettingsPage`.
@@ -209,6 +214,11 @@ Chaque composant a son fichier de style à côté (`Nom.module.css`) : ces style
 - **Envoyer une modification** : `git push` sur `main` (auteur : adresse anonyme `…@users.noreply.github.com` de GitHub, réglée dans le dépôt local ; jamais l'adresse personnelle). L'outil `gh` (GitHub CLI) a servi à créer le dépôt et à activer Pages.
 - **Avertissement connu** : à l'installation sur GitHub, npm signale `glob@11.1.0` obsolète ; il est tiré par `workbox-build` (vite-plugin-pwa), sert seulement à construire l'app et n'est pas dans l'app publiée.
 - **Non publié** : `tools/out/` (texte complet du PDF, régénéré par `tools/`), `node_modules/`, `dist/`, `.claude/` (`.gitignore`). Le PDF du cahier (`../Ressources/`) est hors du dépôt.
+
+### Textes légaux (`src/pages/LegalNoticePage.tsx`, `src/pages/PrivacyPage.tsx`, `src/components/LegalSections.tsx`, `src/lib/contact.ts`) — fait (M6.2)
+- **Rôle** : écrans « Mentions légales » (`/mentions-legales`) et « Confidentialité » (`/confidentialite`), ouverts depuis la fin de Réglages (choix de l'utilisateur, 2026-12-10). Leur texte est dans `texts.legal` : une liste de parties (`LegalSection` : titre, paragraphes ou listes à puces, lien éventuel) affichée par `LegalSections`, qui ajoute la date de mise à jour et, si `CONTACT_EMAIL` est rempli, une partie « Contact ».
+- **Choix de l'utilisateur (2026-12-10)** : éditeur présenté sous le nom de l'app, édition non professionnelle (la LCEN permet alors de ne publier que l'identité de l'hébergeur) ; adresse de contact fournie plus tard (`CONTACT_EMAIL`, partie cachée tant qu'elle vaut `null`) ; app cachée des moteurs de recherche (`<meta name="robots" content="noindex">` dans `index.html`, donc aussi dans `404.html`).
+- **Points d'attention** : la politique de confidentialité décrit ce que l'app garde sur l'appareil ; tout nouvel enregistrement (clé `localStorage`, magasin IndexedDB), tout service extérieur (comptes en M6.3, mesure d'audience) ou tout passage à une activité payante (fin de l'anonymat) oblige à la mettre à jour, ainsi que la date `texts.legal.updated`. Hébergeur et collecte des adresses IP vérifiés sur docs.github.com le 2026-12-10. Liens : `https://…` dans un nouvel onglet, `/…` vers un écran de l'app (contrôlé par `check-legal.mjs`).
 
 ### Historique (`src/lib/attempt.ts`, `src/lib/history.ts`, `src/lib/useAttempts.ts`) — fait (M1.5)
 - **Rôle** : garder chaque examen et chaque séance d'entraînement terminés sur l'appareil (F-015, F-026) et en tirer les badges des séries (F-016). Le champ `kind` (`exam` / `training`) les distingue ; badges et meilleur score ne comptent que les examens (`getExamAttempts`).
@@ -322,10 +332,10 @@ Exemple : `order: ["C","A","D","B"]` signifie qu'en position A on affiche l'opti
 | 2026-12-10 | Thème sombre choisi par un attribut `data-theme` posé sur `<html>` (script dans `index.html` puis `appearance.ts`), au lieu de la seule requête média « préférence du système » | Permet de forcer Clair ou Sombre ; une seule copie des couleurs sombres dans `global.css` ; pas d'éclair clair au démarrage | Garder la requête média et dupliquer les couleurs sombres pour le choix forcé |
 | 2026-12-10 | Hors ligne par `vite-plugin-pwa` (Workbox, `generateSW`), tous les fichiers gardés dès la première visite, mise à jour au prochain lancement | Un examen doit marcher en mode avion, panneaux et schémas compris (1,8 Mo en tout) ; aucune interruption pendant un examen | Service worker écrit à la main (plus long, plus risqué) ; garder les images seulement après leur 1re vue (une image jamais vue manquerait en mode avion) ; mise à jour immédiate (rechargement possible en plein examen) |
 | 2026-12-10 | Hébergement GitHub Pages, dépôt public, adresse gratuite `<compte>.github.io/code-training/`, mise en ligne automatique par GitHub Actions (choix de l'utilisateur) | Gratuit, https inclus (nécessaire au mode hors ligne), tout au même endroit que le code ; un nom de domaine pourra s'ajouter plus tard | Vercel ou Netlify (gratuits aussi, un compte de plus) ; dépôt privé (Pages payant) ; envoi manuel du dossier `dist/` |
+| 2026-12-10 | App cachée des moteurs de recherche par une balise `noindex` dans `index.html` (choix de l'utilisateur) | Nom de l'app encore provisoire ; réversible en retirant une ligne | Fichier `robots.txt` (empêcherait de lire la balise, la page pourrait quand même être listée sans contenu) ; app visible tout de suite |
 | 2026-12-10 | Liens directs sur GitHub Pages par une copie `404.html` de l'app | Méthode la plus simple, sans code de redirection ; React Router ouvre ensuite le bon écran | Script de redirection (« spa-github-pages ») ; adresses avec `#` (`HashRouter`, adresses moins lisibles) |
 | 2026-12-10 | Icônes PNG produites par un script Swift (AppKit lit le SVG) | Comme `crop_signs.swift` : rien à installer sur macOS | `@vite-pwa/assets-generator` (bibliothèque de plus) |
 
 ## À préciser
 - Bibliothèque de graphiques (M3).
 - Service de comptes (M6.3).
-- Visibilité sur Google (indexation) : décision reportée par l'utilisateur (M6.2).

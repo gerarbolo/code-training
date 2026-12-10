@@ -17,10 +17,10 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | Comptes et données | 4 | 1 | 3 | 0 | 0 | 1 |
 | Contenu et administration | 3 | 2 | 0 | 0 | 1 | 2 |
 | Médias | 3 | 1 | 0 | 2 | 0 | 2 |
-| Confort, accessibilité, PWA | 7 | 1 | 6 | 0 | 0 | 5 |
-| Mise en ligne et légal | 3 | 0 | 3 | 0 | 0 | 1 |
+| Confort, accessibilité, PWA | 7 | 1 | 6 | 0 | 0 | 7 |
+| Mise en ligne et légal | 3 | 0 | 3 | 0 | 0 | 3 |
 | Plus tard | 4 | 0 | 0 | 0 | 4 | 0 |
-| **Total** | **52** | **12** | **21** | **14** | **5** | **38** |
+| **Total** | **52** | **12** | **21** | **14** | **5** | **42** |
 
 ## Examens
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
@@ -101,8 +101,8 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
 |---|---|---|---|---|---|
 | F-036 | L'interface est pensée d'abord pour le téléphone et s'adapte à l'ordinateur | 🔴 | ✅ | M0.4 | Validé sur téléphone le 2026-12-09 |
-| F-037 | L'utilisateur peut installer l'app sur l'écran d'accueil (PWA) | 🟠 | 🚧 | M5.2 | Manifest, icônes et aide « Installer l'app » dans Réglages faits (2026-12-10) ; essai sur téléphone après la mise en ligne (https) |
-| F-038 | L'app fonctionne hors ligne une fois chargée | 🟠 | 🚧 | M5.2 | Vérifié dans Chrome sur ordinateur, serveur arrêté (2026-12-10) ; essai en mode avion sur téléphone après la mise en ligne (https) |
+| F-037 | L'utilisateur peut installer l'app sur l'écran d'accueil (PWA) | 🟠 | ✅ | M5.2 | Manifest, icônes, aide « Installer l'app » dans Réglages ; installée sur téléphone depuis l'adresse en ligne (2026-12-10) |
+| F-038 | L'app fonctionne hors ligne une fois chargée | 🟠 | ✅ | M5.2 | Vérifié dans Chrome serveur arrêté, puis sur téléphone en mode avion (2026-12-10) |
 | F-039 | L'utilisateur peut passer en mode sombre (ou suivre le réglage du téléphone) | 🟠 | ✅ | M5.1 | Écran Réglages : Automatique, Clair, Sombre ; « Automatique » suit le téléphone même app ouverte (2026-12-10) |
 | F-040 | L'utilisateur peut agrandir la taille du texte | 🟠 | ✅ | M5.1 | 3 tailles : Normale, Grande (115 %), Très grande (130 %) (2026-12-10) |
 | F-041 | L'app est utilisable au clavier et avec un lecteur d'écran, contrastes suffisants (WCAG AA) | 🟠 | ✅ | M5.3 | Clavier, contrastes AA et règles axe-core vérifiés sur 19 écrans ; essai VoiceOver sur iPhone fait par l'utilisateur (2026-12-10) |
@@ -111,8 +111,8 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 ## Mise en ligne et légal
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
 |---|---|---|---|---|---|
-| F-043 | L'app est accessible en ligne à une adresse web | 🟠 | 🚧 | M6.1 | En ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/ (GitHub Pages, mise en ligne automatique) ; essais sur téléphone en attente |
-| F-044 | Mentions légales et politique de confidentialité sont consultables | 🟠 | 📝 | M6.2 | Avant ouverture au public |
+| F-043 | L'app est accessible en ligne à une adresse web | 🟠 | ✅ | M6.1 | En ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/ (GitHub Pages, mise en ligne automatique) ; essayée sur ordinateur et téléphone |
+| F-044 | Mentions légales et politique de confidentialité sont consultables | 🟠 | ✅ | M6.2 | Écrans ouverts depuis Réglages (2026-12-10) ; éditeur sous le nom de l'app ; adresse de contact à fournir (`CONTACT_EMAIL`) |
 | F-045 | L'app précise qu'elle n'est pas une banque officielle et que les règles peuvent évoluer | 🟠 | ✅ | M4.3 | Repris du cahier (p. 1 et 6) : écran `/sources` et ligne en bas de l'Accueil |
 
 ## Plus tard
@@ -133,6 +133,7 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 - Nom définitif de l'app (« Code Training » provisoire).
 - Modèle économique (gratuit, freemium, payant).
 - Service de comptes (proposition : Supabase). Hébergeur choisi le 2026-12-10 : GitHub Pages.
-- Visibilité sur Google (laisser l'app être trouvée ou non) : reportée par l'utilisateur, à revoir en M6.2.
+- Visibilité sur Google : app cachée pour l'instant (`noindex`, choix du 2026-12-10) ; à revoir quand le nom définitif sera choisi.
+- Adresse de contact des textes légaux (`CONTACT_EMAIL`, `src/lib/contact.ts`), peut-être la même que celle des signalements.
 - Adresse e-mail qui reçoit les signalements d'erreur (canal décidé le 2026-12-10 : e-mail pré-rempli ; à renseigner dans `REPORT_EMAIL`, `src/lib/errorReport.ts`).
 - Calcul exact de l'indice « prêt pour l'examen ».

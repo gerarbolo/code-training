@@ -2,6 +2,7 @@
 // Règle du projet : aucun texte en dur dans les composants, pour pouvoir
 // corriger un libellé en un seul endroit et traduire l'app plus tard (F-048).
 
+import type { LegalSection } from './components/LegalSections'
 import type { TextSize, ThemeChoice } from './lib/appearance'
 import type { Attempt } from './lib/attempt'
 import type { TimerMode } from './lib/examSession'
@@ -683,6 +684,98 @@ export const texts = {
     // Choix de l'utilisateur (2026-12-10) : un seul réglage, partagé avec l'écran de départ
     timerHint:
       'Présélectionné au début de chaque examen. Si vous en choisissez un autre avant un examen, il devient le nouveau chrono par défaut.',
+    // Liens vers les textes légaux (F-044, M6.2), seulement ici (choix de l'utilisateur, 2026-12-10)
+    legalTitle: 'Informations légales',
+  },
+
+  // Mentions légales et Confidentialité (F-044, M6.2). Choix de l'utilisateur du 2026-12-10 :
+  // éditeur présenté sous le nom de l'app (édition non professionnelle, LCEN du 21 juin 2004),
+  // liens depuis Réglages. Hébergeur et adresse IP : docs.github.com, vérifiés le 2026-12-10.
+  legal: {
+    updated: 'Dernière mise à jour\u00a0: 10\u00a0décembre 2026',
+    noticeTitle: 'Mentions légales',
+    noticeSections: [
+      {
+        title: 'Éditeur',
+        content: ['Code Training est une application gratuite, éditée à titre non professionnel.'],
+      },
+      {
+        title: 'Hébergement',
+        content: [
+          'L’app est hébergée par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.',
+        ],
+        link: { label: 'Site de GitHub', href: 'https://github.com' },
+      },
+      {
+        title: 'Contenu',
+        content: [
+          'Les questions, les corrections et les dessins de panneaux viennent du cahier «\u00a0Code Training, 80 examens blancs corrigés\u00a0» de l’auteur de l’app. Les schémas des questions de situation ont été dessinés pour l’app.',
+          'Ces contenus sont protégés par le droit d’auteur\u00a0: leur reproduction est interdite sans autorisation.',
+        ],
+      },
+      {
+        title: 'Limites',
+        content: [
+          'Cette app n’est pas une banque officielle. Les règles du code de la route peuvent évoluer\u00a0: en cas de doute, les sources officielles font foi.',
+        ],
+        link: { label: 'Sources et limites', href: '/sources' },
+      },
+    ] satisfies LegalSection[],
+    privacyTitle: 'Confidentialité',
+    privacySections: [
+      {
+        title: 'En bref',
+        content: [
+          'Code Training fonctionne sans compte et sans inscription. Rien de ce que vous faites dans l’app n’est envoyé à l’éditeur\u00a0: vos résultats et vos réglages restent sur votre appareil.',
+        ],
+      },
+      {
+        title: 'Ce que l’app garde sur votre appareil',
+        content: [
+          'Dans la mémoire de votre navigateur, uniquement pour que l’app fonctionne\u00a0:',
+          [
+            'vos examens et entraînements terminés (réponses, scores, dates)\u00a0;',
+            'l’examen ou l’entraînement en cours, pour le reprendre\u00a0;',
+            'la date et le lieu de votre examen, si vous les avez indiqués\u00a0;',
+            'vos réglages\u00a0: thème, taille du texte, chrono par défaut\u00a0;',
+            'les fichiers de l’app, pour qu’elle marche sans réseau.',
+          ],
+          'Pas de publicité, pas de cookie publicitaire, pas de mesure d’audience. Les polices de caractères sont intégrées à l’app\u00a0: aucune demande n’est envoyée à Google.',
+        ],
+      },
+      {
+        title: 'Effacer vos données',
+        content: [
+          'Pour tout effacer, supprimez les données de ce site dans les réglages de votre navigateur. Votre historique est alors perdu\u00a0: il n’en existe aucune copie ailleurs.',
+        ],
+      },
+      {
+        title: 'Hébergeur',
+        content: [
+          'Comme pour tout site publié sur GitHub Pages, GitHub enregistre l’adresse IP des visiteurs pour des raisons de sécurité. Ces données sont traitées par GitHub, selon sa déclaration de confidentialité.',
+        ],
+        link: {
+          label: 'Déclaration de confidentialité de GitHub (en anglais)',
+          href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+        },
+      },
+      {
+        title: 'Signaler une erreur',
+        content: [
+          'Si vous signalez une erreur dans une question, l’app prépare un e-mail dans votre messagerie. Il n’est envoyé que si vous l’envoyez vous-même\u00a0: l’éditeur reçoit alors votre adresse e-mail et votre message, et ne s’en sert que pour traiter le signalement.',
+        ],
+      },
+      {
+        title: 'Vos droits',
+        content: [
+          'Vous pouvez adresser une réclamation à la CNIL, l’autorité française de protection des données.',
+        ],
+        link: { label: 'Site de la CNIL', href: 'https://www.cnil.fr' },
+      },
+    ] satisfies LegalSection[],
+    // Partie affichée seulement quand CONTACT_EMAIL est rempli (src/lib/contact.ts)
+    contactTitle: 'Contact',
+    contactText: 'Pour joindre l’éditeur\u00a0:',
   },
 
   notFound: {

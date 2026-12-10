@@ -1,0 +1,24 @@
+/* Texte légal : date de mise à jour discrète, titres de partie comme l'écran « Sources et limites », texte courant, puces. */
+
+.title {
+  margin: var(--space-l) 0 0;
+  padding-bottom: var(--space-s);
+}
+
+.paragraph {
+  margin: var(--space-s) 0 0;
+}
+
+.list {
+  margin: var(--space-s) 0 0;
+  padding-left: var(--space-l);
+}
+
+.list li + li {
+  margin-top: var(--space-xs);
+}
+
+.updated {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-muted);
+}

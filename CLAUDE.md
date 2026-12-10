@@ -2,7 +2,7 @@
 
 Web app publique d'examens blancs du code de la route (permis B, France), construite à partir du cahier PDF de l'auteur (`../Ressources/Code_Training_80_examens_corriges.pdf`) : 500 questions uniques, 80 séries de 40 questions, 10 thèmes, 30 panneaux.
 
-Stack : React + TypeScript + Vite, React Router, PWA (`vite-plugin-pwa`) ; contenu en JSON intégré à l'app ; progression dans le navigateur (IndexedDB) ; plus tard comptes facultatifs et synchronisation (Supabase proposé), hébergement Vercel ou Netlify (proposé).
+Stack : React + TypeScript + Vite, React Router, PWA (`vite-plugin-pwa`) ; contenu en JSON intégré à l'app ; progression dans le navigateur (IndexedDB) ; plus tard comptes facultatifs et synchronisation (Supabase proposé), hébergement sur GitHub Pages (en ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/, mise en ligne automatique à chaque envoi sur `main`).
 
 ---
 
@@ -87,7 +87,7 @@ Le code doit pouvoir être relu et compris facilement, y compris dans plusieurs 
 | `Docs/KNOWLEDGES.md` | Bugs rencontrés : **à consulter avant de diagnostiquer un bug** |
 
 ## 8. Questions encore ouvertes
-Nom définitif de l'app, modèle économique, hébergeur, fichier source du cahier avec les thèmes exacts, adresse e-mail qui reçoit les signalements d'erreur (le canal, e-mail pré-rempli, a été choisi le 2026-12-10). Ne pas trancher à la place de l'utilisateur.
+Nom définitif de l'app, modèle économique, fichier source du cahier avec les thèmes exacts, adresse e-mail qui reçoit les signalements d'erreur (le canal, e-mail pré-rempli, a été choisi le 2026-12-10), adresse de contact des textes légaux (`CONTACT_EMAIL`), moment où rendre l'app visible sur Google (cachée par `noindex` depuis le 2026-12-10). Ne pas trancher à la place de l'utilisateur.
 
 ## 9. Commandes
 - Régénérer le contenu depuis le PDF : voir README.md (4 commandes, macOS uniquement).

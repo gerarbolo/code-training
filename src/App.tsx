@@ -11,7 +11,9 @@ import { ExamPage } from './pages/ExamPage'
 import { GuidePage } from './pages/GuidePage'
 import { HistoryPage } from './pages/HistoryPage'
 import { HomePage } from './pages/HomePage'
+import { LegalNoticePage } from './pages/LegalNoticePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { SeriesListPage } from './pages/SeriesListPage'
 import { SignLexiconPage } from './pages/SignLexiconPage'
 import { SettingsPage } from './pages/SettingsPage'
@@ -33,6 +35,8 @@ export function App() {
           <Route path="/panneaux" element={<SignLexiconPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/reglages" element={<SettingsPage />} />
+          <Route path="/mentions-legales" element={<LegalNoticePage />} />
+          <Route path="/confidentialite" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route element={<FullScreenLayout />}>
