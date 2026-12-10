@@ -22,6 +22,7 @@ Dernière mise à jour : 2026-12-10
 | K-015 | Après la pause (Échap ou « Reprendre »), le focus clavier est perdu | Entraînement | 2026-12-10 |
 | K-016 | Contour clavier invisible sur les boutons des panneaux bleus (mode clair) ; mesure du focus trompeuse | Style, outillage de test | 2026-12-10 |
 | K-017 | `npm run preview` : page blanche après le passage au dossier `/code-training/` | Configuration (Vite), mise en ligne | 2026-12-10 |
+| K-018 | Mise en ligne : « No artifacts named "github-pages" were found » à l'étape « Publier », par intermittence | Mise en ligne (GitHub Actions) | 2026-12-10 |
 
 ---
 
@@ -282,3 +283,18 @@ Dernière mise à jour : 2026-12-10
 - `base: command === 'build' || isPreview ? PUBLISHED_BASE : '/'` dans `vite.config.ts` : la prévisualisation sert `http://localhost:4173/code-training/`, comme en ligne ; `npm run dev` reste à la racine.
 - Contrôle `checkPublishedBase` (`tools/check-pwa.mjs`) : compare le dossier des trois commandes ; il échoue avec l'ancienne règle (vérifié).
 - Vérifié dans le navigateur : lien direct, 30 panneaux, navigation, service worker puis hors ligne, sur la prévisualisation.
+
+### K-018 — Mise en ligne : « No artifacts named "github-pages" were found » à l'étape « Publier », par intermittence
+**Date** : 2026-12-10 · **Module** : Mise en ligne (`.github/workflows/deploy.yml`) · **Mots-clés** : GitHub Actions, deploy-pages, upload-pages-artifact, artifact, Found 0 artifact(s), intermittent, needs, M6.1
+
+**Symptômes**
+- Onglet Actions : toutes les étapes réussissent, y compris « Envoyer le site », sauf « Publier » : `Found 0 artifact(s)` puis `Error: No artifacts named "github-pages" were found for this workflow run`. Le site envoyé apparaît pourtant dans le résumé de l'exécution.
+- Par intermittence : 3 échecs le 2026-12-10 (deux fois sur le même envoi, puis réussite à la 3e relance ; un autre envoi a réussi du premier coup). GitHub annonçait « tout fonctionne ».
+- Le site en ligne reste sur la version précédente.
+
+**Causes**
+- Probable (signalements d'utilisateurs, sans réponse officielle de GitHub : actions/deploy-pages, tickets #451 et #458) : quand l'envoi et la publication se suivent dans la même tâche, la publication cherche le site une fraction de seconde après l'envoi, avant que GitHub l'ait enregistré.
+
+**Remèdes**
+- Recette découpée en deux tâches (`build` : construire et envoyer ; `deploy` : publier, avec `needs: build`), comme le modèle officiel de GitHub `pages/nextjs.yml` (actions/starter-workflows). Les personnes touchées disent que cela règle le problème.
+- Si l'erreur revient malgré tout : relancer depuis l'onglet Actions (« Re-run all jobs »).
