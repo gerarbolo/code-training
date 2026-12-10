@@ -52,7 +52,7 @@ Icônes de l'app installée : dessins dans `tools/icons/*.svg` ; après une modi
 Le mode hors ligne ne s'active que sur une adresse sécurisée (https) ou sur l'ordinateur (`localhost`) : pas sur l'adresse Wi-Fi `Network` en http. L'essai en mode avion sur téléphone se fera donc une fois l'app en ligne (M6.1).
 
 ## Mise en ligne
-L'app est publiée sur **GitHub Pages**, à l'adresse `https://<compte>.github.io/code-training/`.
+L'app est publiée sur **GitHub Pages** : **https://gerarbolo.github.io/code-training/** (code : https://github.com/gerarbolo/code-training).
 - C'est automatique : à chaque envoi du code sur la branche `main` du dépôt GitHub, GitHub reconstruit l'app et la republie (fichier `.github/workflows/deploy.yml`, suivi dans l'onglet **Actions** du dépôt ; quelques minutes).
 - Réglage à faire une fois dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
 - Pour relancer sans changer le code : onglet **Actions**, « Mise en ligne », **Run workflow**.

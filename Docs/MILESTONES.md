@@ -424,8 +424,9 @@ Règle de travail : on s'arrête après chaque sous-étape pour la valider ensem
   - [x] Choisir l'hébergeur : GitHub Pages, dépôt public, adresse gratuite `<compte>.github.io/code-training/`, mise en ligne automatique (choix de l'utilisateur, 2026-12-10)
   - [x] Préparer l'app pour le sous-dossier `/code-training/` (`base`, `basename`, `toPublicUrl`) et le fichier de mise en ligne `.github/workflows/deploy.yml` (2026-12-10)
   - [x] Essai de la version construite servie comme par GitHub Pages : lien direct, 30 panneaux, navigation, page introuvable, service worker, puis hors ligne (2026-12-10)
-  - [ ] Compte GitHub, création du dépôt, premier envoi, activer Pages (source « GitHub Actions »)
-  - [ ] Essai en ligne sur ordinateur et téléphone
+  - [x] Dépôt public `gerarbolo/code-training` créé, Pages activé (source « GitHub Actions »), premier envoi : mise en ligne réussie en 22 s (2026-12-10)
+  - [x] Essai en ligne sur ordinateur (https://gerarbolo.github.io/code-training/) : lien direct, 30 panneaux, navigation, page introuvable, service worker, puis hors ligne (2026-12-10)
+  - [ ] Essai en ligne sur téléphone (installation, affichage)
   - [ ] Essai en mode avion sur téléphone reporté de M5.2 (le mode hors ligne demande une adresse https)
 - **Critère de fin** : l'app est accessible à son adresse publique.
 - **Terminée le** : —

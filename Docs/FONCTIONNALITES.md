@@ -111,7 +111,7 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonné
 ## Mise en ligne et légal
 | ID | Fonctionnalité | Priorité | Statut | Milestone | Notes |
 |---|---|---|---|---|---|
-| F-043 | L'app est accessible en ligne à une adresse web | 🟠 | 🚧 | M6.1 | GitHub Pages, adresse gratuite `<compte>.github.io/code-training/`, mise en ligne automatique (choisi le 2026-12-10) ; en attente du compte GitHub |
+| F-043 | L'app est accessible en ligne à une adresse web | 🟠 | 🚧 | M6.1 | En ligne depuis le 2026-12-10 : https://gerarbolo.github.io/code-training/ (GitHub Pages, mise en ligne automatique) ; essais sur téléphone en attente |
 | F-044 | Mentions légales et politique de confidentialité sont consultables | 🟠 | 📝 | M6.2 | Avant ouverture au public |
 | F-045 | L'app précise qu'elle n'est pas une banque officielle et que les règles peuvent évoluer | 🟠 | ✅ | M4.3 | Repris du cahier (p. 1 et 6) : écran `/sources` et ligne en bas de l'Accueil |
 
